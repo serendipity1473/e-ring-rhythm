@@ -1,0 +1,4510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>E-Ring: Rhythm v3</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, .phone-frame, .app-container,
+h2, h3, h4, h5, p, span, div {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+:root {
+  --purple-deep: #1a0a2e;
+  --purple-base: #2d1b4e;
+  --purple-mid: #4a2c6e;
+  --purple-light: #7b4f9e;
+  --purple-glow: #a855f7;
+  --orange-warm: #f97316;
+  --orange-coral: #fb923c;
+  --orange-light: #fed7aa;
+  --glass-bg: rgba(45, 27, 78, 0.6);
+  --glass-border: rgba(168, 85, 247, 0.2);
+  --text-primary: #f8fafc;
+  --text-secondary: rgba(248, 250, 252, 0.7);
+  --text-muted: rgba(248, 250, 252, 0.4);
+  --safe-top: 59px;
+  --safe-bottom: 34px;
+  --page-bg: linear-gradient(180deg, #1a0a2e 0%, #1a0a2e 100%);
+  --phone-bg: #1a0a2e;
+  --body-bg: #0f0f1a;
+  --phone-shadow: 0 0 0 3px #1a1a2e, 0 0 0 6px #0a0a14, 0 25px 80px rgba(0,0,0,0.8);
+  --nav-bg: rgba(26, 10, 46, 0.95);
+  --card-bg: var(--glass-bg);
+  --card-border: var(--glass-border);
+  --overlay-bg: rgba(10, 5, 20, 0.95);
+  --settings-bg: rgba(20, 10, 40, 0.98);
+  --settings-overlay-bg: rgba(0,0,0,0.5);
+  --input-bg: rgba(255,255,255,0.03);
+  --chart-grid: rgba(255,255,255,0.05);
+  --chart-tick: rgba(255,255,255,0.4);
+  --heatmap-base: rgba(168, 85, 247, 0.1);
+  --toggle-track: rgba(255,255,255,0.1);
+  --separator: rgba(255,255,255,0.05);
+  --status-bar-gradient: linear-gradient(to bottom, #1a0a2e 60%, transparent);
+  --dynamic-island-bg: #000;
+  --ai-bubble-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+  --weather-tip-bg: rgba(168, 85, 247, 0.08);
+  --weather-tip-border: rgba(168, 85, 247, 0.1);
+  --empathy-bg: rgba(168, 85, 247, 0.1);
+  --empathy-border: rgba(168, 85, 247, 0.15);
+  --anon-avatar-bg: rgba(168, 85, 247, 0.2);
+  --anon-avatar-border: rgba(168, 85, 247, 0.3);
+  --close-btn-bg: rgba(255,255,255,0.1);
+  --tag-bg: rgba(168, 85, 247, 0.15);
+  --tag-border: rgba(168, 85, 247, 0.3);
+  --severity-track: linear-gradient(to right, var(--purple-glow), var(--orange-warm));
+  --temp-card-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(249, 115, 22, 0.1));
+  --share-btn-bg: rgba(168, 85, 247, 0.2);
+  --share-btn-border: rgba(168, 85, 247, 0.3);
+  --cal-icon-bg: rgba(34, 197, 94, 0.2);
+  --cal-status-bg: rgba(34, 197, 94, 0.1);
+  --cal-status-border: rgba(34, 197, 94, 0.2);
+  --item-icon-bg: rgba(168, 85, 247, 0.15);
+  --discomfort-btn-bg: rgba(249, 115, 22, 0.15);
+  --discomfort-btn-border: rgba(249, 115, 22, 0.35);
+  --ring-inner-bg: var(--purple-deep);
+  --halo-inner-bg: var(--purple-deep);
+}
+
+[data-theme="light"] {
+  --purple-deep: #f8f6ff;
+  --purple-base: #f0ecf9;
+  --purple-mid: #e4ddf2;
+  --purple-light: #9b7bc4;
+  --purple-glow: #7c3aed;
+  --orange-warm: #ea580c;
+  --orange-coral: #f97316;
+  --orange-light: #fed7aa;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(124, 58, 237, 0.12);
+  --text-primary: #1f1f3d;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --page-bg: linear-gradient(180deg, #f8f6ff 0%, #faf8f5 100%);
+  --phone-bg: #f8f6ff;
+  --body-bg: #eeedf5;
+  --phone-shadow: 0 0 0 3px #e5e3ec, 0 0 0 6px #d4d2dc, 0 25px 80px rgba(0,0,0,0.15);
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --card-border: rgba(124, 58, 237, 0.1);
+  --overlay-bg: rgba(248, 246, 255, 0.98);
+  --settings-bg: rgba(255, 255, 255, 0.98);
+  --settings-overlay-bg: rgba(0,0,0,0.2);
+  --input-bg: rgba(124, 58, 237, 0.04);
+  --chart-grid: rgba(0,0,0,0.06);
+  --chart-tick: rgba(0,0,0,0.45);
+  --heatmap-base: rgba(124, 58, 237, 0.06);
+  --toggle-track: rgba(0,0,0,0.1);
+  --separator: rgba(0,0,0,0.06);
+  --status-bar-gradient: linear-gradient(to bottom, #f8f6ff 60%, transparent);
+  --dynamic-island-bg: #1a1a2e;
+  --ai-bubble-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+  --weather-tip-bg: rgba(124, 58, 237, 0.05);
+  --weather-tip-border: rgba(124, 58, 237, 0.08);
+  --empathy-bg: rgba(124, 58, 237, 0.06);
+  --empathy-border: rgba(124, 58, 237, 0.1);
+  --anon-avatar-bg: rgba(124, 58, 237, 0.1);
+  --anon-avatar-border: rgba(124, 58, 237, 0.2);
+  --close-btn-bg: rgba(0,0,0,0.06);
+  --tag-bg: rgba(124, 58, 237, 0.08);
+  --tag-border: rgba(124, 58, 237, 0.2);
+  --severity-track: linear-gradient(to right, var(--purple-glow), var(--orange-warm));
+  --temp-card-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(249, 115, 22, 0.06));
+  --share-btn-bg: rgba(124, 58, 237, 0.08);
+  --share-btn-border: rgba(124, 58, 237, 0.18);
+  --cal-icon-bg: rgba(34, 197, 94, 0.12);
+  --cal-status-bg: rgba(34, 197, 94, 0.06);
+  --cal-status-border: rgba(34, 197, 94, 0.15);
+  --item-icon-bg: rgba(124, 58, 237, 0.08);
+  --discomfort-btn-bg: rgba(234, 88, 12, 0.08);
+  --discomfort-btn-border: rgba(234, 88, 12, 0.25);
+  --ring-inner-bg: #f8f6ff;
+  --halo-inner-bg: #f8f6ff;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif;
+  background: var(--body-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.phone-frame {
+  width: 393px;
+  height: 852px;
+  background: var(--phone-bg);
+  border-radius: 47px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--phone-shadow);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Status Bar */
+.status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--safe-top);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 30px 8px;
+  z-index: 100;
+  background: var(--status-bar-gradient);
+  transition: background 0.3s ease;
+}
+
+.status-bar .time {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.status-bar .icons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.status-bar .icons svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--text-primary);
+}
+
+/* Dynamic Island */
+.dynamic-island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 126px;
+  height: 37px;
+  background: var(--dynamic-island-bg);
+  border-radius: 20px;
+  z-index: 101;
+  transition: background 0.3s ease;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pages */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--safe-top) 0 calc(80px + var(--safe-bottom)) 0;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page.active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(80px + var(--safe-bottom));
+  padding-bottom: var(--safe-bottom);
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 90;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.nav-item.active {
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--text-muted);
+  transition: fill 0.3s ease;
+}
+
+.nav-item.active svg {
+  fill: var(--purple-glow);
+}
+
+.nav-item span {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.nav-item.active span {
+  color: var(--purple-glow);
+}
+
+/* AI Floating Bubble */
+.ai-bubble {
+  position: absolute;
+  right: 20px;
+  bottom: calc(100px + var(--safe-bottom));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 95;
+  box-shadow: var(--ai-bubble-shadow);
+  animation: breathe 4s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+
+.ai-bubble svg {
+  width: 28px;
+  height: 28px;
+  fill: white;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4); }
+  50% { transform: scale(1.08); box-shadow: 0 4px 30px rgba(168, 85, 247, 0.6), 0 0 40px rgba(249, 115, 22, 0.2); }
+}
+
+/* ============ L1 - The Rhythm ============ */
+.page-l1 {
+  background: var(--page-bg);
+  transition: background 0.3s ease;
+}
+
+.l1-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.l1-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-light), var(--orange-coral));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.l1-avatar svg {
+  width: 22px;
+  height: 22px;
+  fill: white;
+}
+
+.l1-greeting {
+  text-align: right;
+}
+
+.l1-greeting h3 {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.l1-greeting p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Hormone Halo */
+.hormone-halo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 30px;
+  position: relative;
+}
+
+/* ---- Particle Halo ---- */
+.hormone-halo {
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Guide circle removed — dots form the ring */
+.hormone-halo::before { display: none; }
+.hormone-halo::after  { display: none; }
+
+/* ── Particle orbit wrappers ─────────────────────────────────────────────
+   Five orbit layers at different radii, speeds & directions.
+   Each wrapper rotates continuously; dots ride the rotation.
+   Odd rings: clockwise. Even rings: counter-clockwise.
+──────────────────────────────────────────────────────────────────────────── */
+
+/* Shared: the particle-ring containers */
+.halo-particle-ring {
+  position: absolute;
+  width: 0;
+  height: 0;
+  top: 50%;
+  left: 50%;
+  will-change: transform;
+}
+
+/* Five layers – alternating CW / CCW */
+.halo-particle-ring.ring-1 { animation: orbitCW  20s linear infinite; }  /* 80px  CW  10 dots */
+.halo-particle-ring.ring-2 { animation: orbitCCW 25s linear infinite; }  /* 92px  CCW 12 dots */
+.halo-particle-ring.ring-3 { animation: orbitCW  16s linear infinite; }  /* 102px CW  12 dots */
+.halo-particle-ring.ring-4 { animation: orbitCCW 22s linear infinite; }  /* 112px CCW 10 dots */
+.halo-particle-ring.ring-5 { animation: orbitCW  28s linear infinite; }  /* 122px CW  10 dots */
+
+@keyframes orbitCW  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
+@keyframes orbitCCW { from { transform: rotate(0deg);   } to { transform: rotate(-360deg); } }
+
+/* Base dot styles */
+.halo-dot {
+  position: absolute;
+  border-radius: 50%;
+  transform-origin: 0 0;
+  will-change: opacity;
+}
+
+/* ── RING 1 — radius 80px, 10 dots, CW 20s ──────────────────────────────
+   Spacing: 36° apart */
+.ring-1 .halo-dot:nth-child(1)  { width:7px;  height:7px;  background:rgba(240,168,216,0.92); box-shadow:0 0 7px rgba(240,168,216,0.6);  transform:rotate(0deg)   translateX(80px); margin:-3.5px -3.5px; animation:dotPulse1 3.8s ease-in-out infinite; }
+.ring-1 .halo-dot:nth-child(2)  { width:6px;  height:6px;  background:rgba(196,160,255,0.85); box-shadow:0 0 6px rgba(196,160,255,0.55); transform:rotate(36deg)  translateX(80px); margin:-3px -3px;     animation:dotPulse3 4.5s ease-in-out infinite 0.3s; }
+.ring-1 .halo-dot:nth-child(3)  { width:8px;  height:8px;  background:rgba(251,191,36,0.88);  box-shadow:0 0 8px rgba(251,191,36,0.6);   transform:rotate(72deg)  translateX(80px); margin:-4px -4px;     animation:dotPulse5 5.1s ease-in-out infinite 0.7s; }
+.ring-1 .halo-dot:nth-child(4)  { width:5px;  height:5px;  background:rgba(255,179,153,0.85); box-shadow:0 0 5px rgba(255,179,153,0.5);  transform:rotate(108deg) translateX(80px); margin:-2.5px -2.5px; animation:dotPulse2 3.3s ease-in-out infinite 1.1s; }
+.ring-1 .halo-dot:nth-child(5)  { width:7px;  height:7px;  background:rgba(168,85,247,0.88);  box-shadow:0 0 8px rgba(168,85,247,0.6);   transform:rotate(144deg) translateX(80px); margin:-3.5px -3.5px; animation:dotPulse6 4.9s ease-in-out infinite 0.5s; }
+.ring-1 .halo-dot:nth-child(6)  { width:6px;  height:6px;  background:rgba(147,197,253,0.82); box-shadow:0 0 6px rgba(147,197,253,0.5);  transform:rotate(180deg) translateX(80px); margin:-3px -3px;     animation:dotPulse4 3.6s ease-in-out infinite 1.5s; }
+.ring-1 .halo-dot:nth-child(7)  { width:8px;  height:8px;  background:rgba(216,180,254,0.90); box-shadow:0 0 9px rgba(216,180,254,0.6);  transform:rotate(216deg) translateX(80px); margin:-4px -4px;     animation:dotPulse7 5.4s ease-in-out infinite 0.2s; }
+.ring-1 .halo-dot:nth-child(8)  { width:5px;  height:5px;  background:rgba(251,191,36,0.78);  box-shadow:0 0 5px rgba(251,191,36,0.45);  transform:rotate(252deg) translateX(80px); margin:-2.5px -2.5px; animation:dotPulse8 4.2s ease-in-out infinite 1.0s; }
+.ring-1 .halo-dot:nth-child(9)  { width:7px;  height:7px;  background:rgba(240,168,216,0.85); box-shadow:0 0 7px rgba(240,168,216,0.55); transform:rotate(288deg) translateX(80px); margin:-3.5px -3.5px; animation:dotPulse1 3.9s ease-in-out infinite 0.8s; }
+.ring-1 .halo-dot:nth-child(10) { width:6px;  height:6px;  background:rgba(196,160,255,0.80); box-shadow:0 0 6px rgba(196,160,255,0.5);  transform:rotate(324deg) translateX(80px); margin:-3px -3px;     animation:dotPulse5 4.7s ease-in-out infinite 1.3s; }
+
+/* ── RING 2 — radius 92px, 12 dots, CCW 25s ─────────────────────────────
+   Spacing: 30° apart */
+.ring-2 .halo-dot:nth-child(1)  { width:6px;  height:6px;  background:rgba(168,85,247,0.90);  box-shadow:0 0 7px rgba(168,85,247,0.6);   transform:rotate(0deg)   translateX(92px); margin:-3px -3px;     animation:dotPulse2 4.7s ease-in-out infinite 0.4s; }
+.ring-2 .halo-dot:nth-child(2)  { width:8px;  height:8px;  background:rgba(255,209,160,0.88); box-shadow:0 0 8px rgba(255,209,160,0.55); transform:rotate(30deg)  translateX(92px); margin:-4px -4px;     animation:dotPulse4 3.9s ease-in-out infinite 1.1s; }
+.ring-2 .halo-dot:nth-child(3)  { width:5px;  height:5px;  background:rgba(196,160,255,0.82); box-shadow:0 0 5px rgba(196,160,255,0.5);  transform:rotate(60deg)  translateX(92px); margin:-2.5px -2.5px; animation:dotPulse6 5.6s ease-in-out infinite 0.2s; }
+.ring-2 .halo-dot:nth-child(4)  { width:7px;  height:7px;  background:rgba(251,191,36,0.85);  box-shadow:0 0 8px rgba(251,191,36,0.55);  transform:rotate(90deg)  translateX(92px); margin:-3.5px -3.5px; animation:dotPulse1 4.1s ease-in-out infinite 1.6s; }
+.ring-2 .halo-dot:nth-child(5)  { width:6px;  height:6px;  background:rgba(240,168,216,0.88); box-shadow:0 0 6px rgba(240,168,216,0.55); transform:rotate(120deg) translateX(92px); margin:-3px -3px;     animation:dotPulse3 3.5s ease-in-out infinite 0.7s; }
+.ring-2 .halo-dot:nth-child(6)  { width:5px;  height:5px;  background:rgba(147,197,253,0.80); box-shadow:0 0 5px rgba(147,197,253,0.45); transform:rotate(150deg) translateX(92px); margin:-2.5px -2.5px; animation:dotPulse7 5.0s ease-in-out infinite 0.1s; }
+.ring-2 .halo-dot:nth-child(7)  { width:8px;  height:8px;  background:rgba(168,85,247,0.85);  box-shadow:0 0 9px rgba(168,85,247,0.6);   transform:rotate(180deg) translateX(92px); margin:-4px -4px;     animation:dotPulse5 4.4s ease-in-out infinite 1.3s; }
+.ring-2 .halo-dot:nth-child(8)  { width:6px;  height:6px;  background:rgba(255,209,160,0.82); box-shadow:0 0 6px rgba(255,209,160,0.5);  transform:rotate(210deg) translateX(92px); margin:-3px -3px;     animation:dotPulse8 3.7s ease-in-out infinite 1.9s; }
+.ring-2 .halo-dot:nth-child(9)  { width:7px;  height:7px;  background:rgba(216,180,254,0.88); box-shadow:0 0 7px rgba(216,180,254,0.55); transform:rotate(240deg) translateX(92px); margin:-3.5px -3.5px; animation:dotPulse2 5.2s ease-in-out infinite 0.6s; }
+.ring-2 .halo-dot:nth-child(10) { width:5px;  height:5px;  background:rgba(251,191,36,0.78);  box-shadow:0 0 5px rgba(251,191,36,0.45);  transform:rotate(270deg) translateX(92px); margin:-2.5px -2.5px; animation:dotPulse4 4.3s ease-in-out infinite 1.4s; }
+.ring-2 .halo-dot:nth-child(11) { width:6px;  height:6px;  background:rgba(240,168,216,0.85); box-shadow:0 0 6px rgba(240,168,216,0.5);  transform:rotate(300deg) translateX(92px); margin:-3px -3px;     animation:dotPulse6 3.8s ease-in-out infinite 0.9s; }
+.ring-2 .halo-dot:nth-child(12) { width:8px;  height:8px;  background:rgba(196,160,255,0.90); box-shadow:0 0 9px rgba(196,160,255,0.6);  transform:rotate(330deg) translateX(92px); margin:-4px -4px;     animation:dotPulse1 5.0s ease-in-out infinite 0.3s; }
+
+/* ── RING 3 — radius 102px, 12 dots, CW 16s ─────────────────────────────
+   Spacing: 30° apart */
+.ring-3 .halo-dot:nth-child(1)  { width:7px;  height:7px;  background:rgba(255,179,153,0.88); box-shadow:0 0 7px rgba(255,179,153,0.55); transform:rotate(0deg)   translateX(102px); margin:-3.5px -3.5px; animation:dotPulse3 5.5s ease-in-out infinite 0.3s; }
+.ring-3 .halo-dot:nth-child(2)  { width:5px;  height:5px;  background:rgba(168,85,247,0.82);  box-shadow:0 0 5px rgba(168,85,247,0.5);   transform:rotate(30deg)  translateX(102px); margin:-2.5px -2.5px; animation:dotPulse6 4.0s ease-in-out infinite 1.4s; }
+.ring-3 .halo-dot:nth-child(3)  { width:8px;  height:8px;  background:rgba(251,191,36,0.90);  box-shadow:0 0 9px rgba(251,191,36,0.6);   transform:rotate(60deg)  translateX(102px); margin:-4px -4px;     animation:dotPulse1 3.6s ease-in-out infinite 0.7s; }
+.ring-3 .halo-dot:nth-child(4)  { width:6px;  height:6px;  background:rgba(216,180,254,0.85); box-shadow:0 0 7px rgba(216,180,254,0.55); transform:rotate(90deg)  translateX(102px); margin:-3px -3px;     animation:dotPulse4 5.8s ease-in-out infinite 0.1s; }
+.ring-3 .halo-dot:nth-child(5)  { width:7px;  height:7px;  background:rgba(147,197,253,0.85); box-shadow:0 0 7px rgba(147,197,253,0.55); transform:rotate(120deg) translateX(102px); margin:-3.5px -3.5px; animation:dotPulse7 4.3s ease-in-out infinite 1.8s; }
+.ring-3 .halo-dot:nth-child(6)  { width:5px;  height:5px;  background:rgba(240,168,216,0.80); box-shadow:0 0 5px rgba(240,168,216,0.5);  transform:rotate(150deg) translateX(102px); margin:-2.5px -2.5px; animation:dotPulse5 3.9s ease-in-out infinite 0.5s; }
+.ring-3 .halo-dot:nth-child(7)  { width:8px;  height:8px;  background:rgba(255,209,160,0.88); box-shadow:0 0 8px rgba(255,209,160,0.55); transform:rotate(180deg) translateX(102px); margin:-4px -4px;     animation:dotPulse8 5.1s ease-in-out infinite 1.0s; }
+.ring-3 .halo-dot:nth-child(8)  { width:6px;  height:6px;  background:rgba(168,85,247,0.85);  box-shadow:0 0 7px rgba(168,85,247,0.6);   transform:rotate(210deg) translateX(102px); margin:-3px -3px;     animation:dotPulse2 4.6s ease-in-out infinite 0.4s; }
+.ring-3 .halo-dot:nth-child(9)  { width:7px;  height:7px;  background:rgba(251,191,36,0.82);  box-shadow:0 0 7px rgba(251,191,36,0.5);   transform:rotate(240deg) translateX(102px); margin:-3.5px -3.5px; animation:dotPulse3 3.5s ease-in-out infinite 1.2s; }
+.ring-3 .halo-dot:nth-child(10) { width:5px;  height:5px;  background:rgba(196,160,255,0.80); box-shadow:0 0 5px rgba(196,160,255,0.45); transform:rotate(270deg) translateX(102px); margin:-2.5px -2.5px; animation:dotPulse6 5.3s ease-in-out infinite 0.8s; }
+.ring-3 .halo-dot:nth-child(11) { width:8px;  height:8px;  background:rgba(255,179,153,0.85); box-shadow:0 0 8px rgba(255,179,153,0.55); transform:rotate(300deg) translateX(102px); margin:-4px -4px;     animation:dotPulse1 4.0s ease-in-out infinite 1.6s; }
+.ring-3 .halo-dot:nth-child(12) { width:6px;  height:6px;  background:rgba(216,180,254,0.88); box-shadow:0 0 7px rgba(216,180,254,0.55); transform:rotate(330deg) translateX(102px); margin:-3px -3px;     animation:dotPulse4 4.8s ease-in-out infinite 0.2s; }
+
+/* ── RING 4 — radius 112px, 10 dots, CCW 22s ────────────────────────────
+   Spacing: 36° apart */
+.ring-4 .halo-dot:nth-child(1)  { width:6px;  height:6px;  background:rgba(240,168,216,0.85); box-shadow:0 0 6px rgba(240,168,216,0.55); transform:rotate(0deg)   translateX(112px); margin:-3px -3px;     animation:dotPulse5 4.7s ease-in-out infinite 0.6s; }
+.ring-4 .halo-dot:nth-child(2)  { width:8px;  height:8px;  background:rgba(251,191,36,0.88);  box-shadow:0 0 9px rgba(251,191,36,0.6);   transform:rotate(36deg)  translateX(112px); margin:-4px -4px;     animation:dotPulse2 3.9s ease-in-out infinite 1.2s; }
+.ring-4 .halo-dot:nth-child(3)  { width:5px;  height:5px;  background:rgba(147,197,253,0.82); box-shadow:0 0 5px rgba(147,197,253,0.5);  transform:rotate(72deg)  translateX(112px); margin:-2.5px -2.5px; animation:dotPulse7 5.4s ease-in-out infinite 0.3s; }
+.ring-4 .halo-dot:nth-child(4)  { width:7px;  height:7px;  background:rgba(168,85,247,0.85);  box-shadow:0 0 8px rgba(168,85,247,0.6);   transform:rotate(108deg) translateX(112px); margin:-3.5px -3.5px; animation:dotPulse3 4.2s ease-in-out infinite 1.7s; }
+.ring-4 .halo-dot:nth-child(5)  { width:6px;  height:6px;  background:rgba(255,209,160,0.85); box-shadow:0 0 6px rgba(255,209,160,0.5);  transform:rotate(144deg) translateX(112px); margin:-3px -3px;     animation:dotPulse8 3.7s ease-in-out infinite 0.9s; }
+.ring-4 .halo-dot:nth-child(6)  { width:8px;  height:8px;  background:rgba(216,180,254,0.90); box-shadow:0 0 9px rgba(216,180,254,0.6);  transform:rotate(180deg) translateX(112px); margin:-4px -4px;     animation:dotPulse1 5.0s ease-in-out infinite 0.4s; }
+.ring-4 .halo-dot:nth-child(7)  { width:5px;  height:5px;  background:rgba(240,168,216,0.80); box-shadow:0 0 5px rgba(240,168,216,0.45); transform:rotate(216deg) translateX(112px); margin:-2.5px -2.5px; animation:dotPulse6 4.4s ease-in-out infinite 1.5s; }
+.ring-4 .halo-dot:nth-child(8)  { width:7px;  height:7px;  background:rgba(251,191,36,0.85);  box-shadow:0 0 7px rgba(251,191,36,0.55);  transform:rotate(252deg) translateX(112px); margin:-3.5px -3.5px; animation:dotPulse4 3.5s ease-in-out infinite 0.8s; }
+.ring-4 .halo-dot:nth-child(9)  { width:6px;  height:6px;  background:rgba(196,160,255,0.82); box-shadow:0 0 6px rgba(196,160,255,0.5);  transform:rotate(288deg) translateX(112px); margin:-3px -3px;     animation:dotPulse2 5.6s ease-in-out infinite 0.2s; }
+.ring-4 .halo-dot:nth-child(10) { width:8px;  height:8px;  background:rgba(168,85,247,0.88);  box-shadow:0 0 9px rgba(168,85,247,0.6);   transform:rotate(324deg) translateX(112px); margin:-4px -4px;     animation:dotPulse7 4.1s ease-in-out infinite 1.3s; }
+
+/* ── RING 5 — radius 122px, 10 dots, CW 28s ─────────────────────────────
+   Spacing: 36° apart */
+.ring-5 .halo-dot:nth-child(1)  { width:7px;  height:7px;  background:rgba(255,179,153,0.85); box-shadow:0 0 7px rgba(255,179,153,0.55); transform:rotate(0deg)   translateX(122px); margin:-3.5px -3.5px; animation:dotPulse3 5.5s ease-in-out infinite 0.3s; }
+.ring-5 .halo-dot:nth-child(2)  { width:5px;  height:5px;  background:rgba(251,191,36,0.80);  box-shadow:0 0 5px rgba(251,191,36,0.45);  transform:rotate(36deg)  translateX(122px); margin:-2.5px -2.5px; animation:dotPulse6 4.0s ease-in-out infinite 1.5s; }
+.ring-5 .halo-dot:nth-child(3)  { width:8px;  height:8px;  background:rgba(196,160,255,0.88); box-shadow:0 0 9px rgba(196,160,255,0.6);  transform:rotate(72deg)  translateX(122px); margin:-4px -4px;     animation:dotPulse1 3.6s ease-in-out infinite 0.7s; }
+.ring-5 .halo-dot:nth-child(4)  { width:6px;  height:6px;  background:rgba(147,197,253,0.82); box-shadow:0 0 6px rgba(147,197,253,0.5);  transform:rotate(108deg) translateX(122px); margin:-3px -3px;     animation:dotPulse4 5.8s ease-in-out infinite 0.1s; }
+.ring-5 .halo-dot:nth-child(5)  { width:7px;  height:7px;  background:rgba(240,168,216,0.85); box-shadow:0 0 7px rgba(240,168,216,0.55); transform:rotate(144deg) translateX(122px); margin:-3.5px -3.5px; animation:dotPulse7 4.3s ease-in-out infinite 1.8s; }
+.ring-5 .halo-dot:nth-child(6)  { width:5px;  height:5px;  background:rgba(168,85,247,0.82);  box-shadow:0 0 5px rgba(168,85,247,0.5);   transform:rotate(180deg) translateX(122px); margin:-2.5px -2.5px; animation:dotPulse5 3.9s ease-in-out infinite 0.5s; }
+.ring-5 .halo-dot:nth-child(7)  { width:8px;  height:8px;  background:rgba(255,209,160,0.88); box-shadow:0 0 8px rgba(255,209,160,0.55); transform:rotate(216deg) translateX(122px); margin:-4px -4px;     animation:dotPulse8 5.1s ease-in-out infinite 1.0s; }
+.ring-5 .halo-dot:nth-child(8)  { width:6px;  height:6px;  background:rgba(216,180,254,0.85); box-shadow:0 0 7px rgba(216,180,254,0.55); transform:rotate(252deg) translateX(122px); margin:-3px -3px;     animation:dotPulse2 4.6s ease-in-out infinite 0.4s; }
+.ring-5 .halo-dot:nth-child(9)  { width:7px;  height:7px;  background:rgba(251,191,36,0.82);  box-shadow:0 0 7px rgba(251,191,36,0.5);   transform:rotate(288deg) translateX(122px); margin:-3.5px -3.5px; animation:dotPulse3 3.5s ease-in-out infinite 1.2s; }
+.ring-5 .halo-dot:nth-child(10) { width:5px;  height:5px;  background:rgba(255,179,153,0.80); box-shadow:0 0 5px rgba(255,179,153,0.45); transform:rotate(324deg) translateX(122px); margin:-2.5px -2.5px; animation:dotPulse6 5.3s ease-in-out infinite 0.8s; }
+
+/* ── 8 shared opacity-pulse keyframes (reused across all rings) ─────────── */
+@keyframes dotPulse1 { 0%,100%{opacity:0.90;} 50%{opacity:0.45;} }
+@keyframes dotPulse2 { 0%,100%{opacity:0.65;} 50%{opacity:1.00;} }
+@keyframes dotPulse3 { 0%,100%{opacity:0.80;} 50%{opacity:0.40;} }
+@keyframes dotPulse4 { 0%,100%{opacity:0.55;} 50%{opacity:0.95;} }
+@keyframes dotPulse5 { 0%,100%{opacity:0.85;} 50%{opacity:0.50;} }
+@keyframes dotPulse6 { 0%,100%{opacity:0.70;} 50%{opacity:1.00;} }
+@keyframes dotPulse7 { 0%,100%{opacity:0.60;} 50%{opacity:0.90;} }
+@keyframes dotPulse8 { 0%,100%{opacity:0.75;} 50%{opacity:0.35;} }
+
+/* Light mode: softer pastel tones, gentle shadows */
+[data-theme="light"] .halo-dot { box-shadow: none !important; filter: none !important; opacity: 0.75; }
+
+
+
+.hormone-value {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hormone-value .number {
+  font-size: 48px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.hormone-value .unit {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.hormone-value .label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Body Weather Section */
+.body-weather-row {
+  margin: 0 20px;
+}
+
+.body-weather {
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.body-weather-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.body-weather-title {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.body-weather-title::before {
+  content: '☁️';
+}
+
+.discomfort-inline-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--discomfort-btn-bg);
+  border: 1px solid var(--discomfort-btn-border);
+  cursor: pointer;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+.discomfort-inline-btn:active {
+  background: rgba(249, 115, 22, 0.28);
+  transform: scale(0.95);
+}
+
+.discomfort-inline-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: var(--orange-warm);
+  flex-shrink: 0;
+}
+
+.discomfort-inline-btn span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--orange-warm);
+  white-space: nowrap;
+}
+
+.weather-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.weather-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--weather-tip-bg);
+  border-radius: 12px;
+  border: 1px solid var(--weather-tip-border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.weather-tip .icon {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.weather-tip .text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* (discomfort-entry removed — now inline in header) */
+
+/* (quick-record-btn removed — entry point consolidated to inline header button) */
+
+/* Body Model Overlay */
+.body-model-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  animation: fadeIn 0.3s ease;
+  transition: background 0.3s ease;
+}
+
+.body-model-overlay.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.body-model-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+}
+
+.body-model-header h3 {
+  font-size: 18px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.body-model-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--close-btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.body-model-close svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--text-secondary);
+}
+
+.body-model-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.body-image-container {
+  position: relative;
+  width: 360px;
+  height: 620px;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.body-image-container img.body-figure {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+  transition: filter 0.3s ease;
+}
+
+[data-theme="dark"] .body-image-container img.body-figure,
+:root:not([data-theme]) .body-image-container img.body-figure {
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.35)) brightness(0.95);
+  mix-blend-mode: multiply;
+}
+
+[data-theme="light"] .body-image-container img.body-figure {
+  filter: none;
+  mix-blend-mode: multiply;
+}
+
+/* Invisible clickable zones over the image */
+.body-zone {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 2;
+}
+
+.body-zone:hover,
+.body-zone.active {
+  background: rgba(168, 85, 247, 0.18);
+  border-color: rgba(168, 85, 247, 0.7);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+
+/* Tag Popup */
+.tag-popup {
+  position: absolute;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 210;
+  display: none;
+  min-width: 280px;
+  width: 85%;
+  max-width: 340px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.tag-popup.active {
+  display: block;
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9) translateX(-50%); opacity: 0; }
+  to { transform: scale(1) translateX(-50%); opacity: 1; }
+}
+
+.tag-popup h5 {
+  font-size: 13px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tag-option {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.tag-option.selected {
+  background: var(--purple-glow);
+  color: white;
+  border-color: var(--purple-glow);
+}
+
+.severity-slider {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.severity-slider label {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.severity-slider input[type="range"] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--purple-glow), var(--orange-warm));
+  outline: none;
+}
+
+.severity-slider input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.severity-value {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--orange-warm);
+  margin-top: 6px;
+}
+
+.save-record-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.save-record-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ============ L2 - Cause & Effect ============ */
+.page-l2 {
+  background: var(--page-bg);
+  padding-top: calc(var(--safe-top) + 16px);
+  transition: background 0.3s ease;
+}
+
+.l2-header {
+  padding: 0 24px 20px;
+}
+
+.l2-header h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.l2-header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.chart-card {
+  margin: 0 16px 16px;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.chart-card h4 {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.chart-container {
+  height: 200px;
+  position: relative;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Heatmap */
+.heatmap-card {
+  margin: 0 16px 16px;
+  padding: 16px 16px 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  display: block;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.heatmap-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.heatmap-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heatmap-card-title::before {
+  content: '🌡️';
+  font-size: 14px;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.heatmap-legend span {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.heatmap-legend-dots {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.heatmap-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.heatmap-day-labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.heatmap-day-label {
+  text-align: center;
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.heatmap-cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--heatmap-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(248,250,252,0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.heatmap-cell:active {
+  transform: scale(0.88);
+}
+
+.heatmap-cell:hover {
+  filter: brightness(1.25);
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(168,85,247,0.25);
+}
+
+.heatmap-cell.today {
+  box-shadow: 0 0 0 2px var(--purple-glow);
+  z-index: 1;
+}
+
+.heatmap-cell.today .cell-date {
+  color: var(--purple-glow);
+  font-weight: 700;
+}
+
+.heatmap-cell .cell-date {
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(248,250,252,0.5);
+  pointer-events: none;
+}
+
+.heatmap-cell.level-1 { background: rgba(168, 85, 247, 0.22); }
+.heatmap-cell.level-2 { background: rgba(168, 85, 247, 0.42); }
+.heatmap-cell.level-3 { background: rgba(249, 115, 22, 0.4); }
+.heatmap-cell.level-4 { background: rgba(249, 115, 22, 0.65); }
+.heatmap-cell.level-5 { background: rgba(239, 68, 68, 0.7); }
+
+.heatmap-cell.level-1 .cell-date { color: rgba(248,250,252,0.7); }
+.heatmap-cell.level-2 .cell-date { color: rgba(248,250,252,0.8); }
+.heatmap-cell.level-3 .cell-date { color: rgba(255,255,255,0.85); }
+.heatmap-cell.level-4 .cell-date { color: rgba(255,255,255,0.9); }
+.heatmap-cell.level-5 .cell-date { color: #fff; }
+
+/* Daily briefing popup */
+.day-briefing-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 5, 20, 0.6);
+  z-index: 250;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.day-briefing-overlay.active {
+  display: flex;
+}
+
+.day-briefing-modal {
+  width: 100%;
+  max-height: 72%;
+  background: var(--overlay-bg);
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s cubic-bezier(0.34, 1.25, 0.64, 1);
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.day-briefing-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  margin: 10px auto 0;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+.day-briefing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 10px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--separator);
+  transition: border-color 0.3s ease;
+}
+
+.day-briefing-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.day-briefing-date-badge {
+  font-size: 11px;
+  color: var(--purple-glow);
+  background: rgba(168,85,247,0.12);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.day-briefing-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--close-btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.day-briefing-close svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--text-secondary);
+}
+
+.day-briefing-close:active {
+  background: var(--glass-border);
+}
+
+.day-briefing-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.day-briefing-body::-webkit-scrollbar { display: none; }
+
+.briefing-section {
+  margin-bottom: 18px;
+}
+
+.briefing-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.briefing-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.briefing-metric {
+  padding: 10px 8px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  text-align: center;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.briefing-metric .metric-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.briefing-metric .metric-unit {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.briefing-metric .metric-label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.briefing-discomfort-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.briefing-tag {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--text-secondary);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.briefing-tag.severity-high {
+  background: rgba(239,68,68,0.12);
+  border-color: rgba(239,68,68,0.3);
+  color: #f87171;
+}
+
+.briefing-tag.severity-mid {
+  background: rgba(249,115,22,0.12);
+  border-color: rgba(249,115,22,0.3);
+  color: #fb923c;
+}
+
+.briefing-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  padding: 10px 12px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.briefing-ai-card {
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(249,115,22,0.07));
+  border: 1px solid rgba(168,85,247,0.2);
+  border-radius: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.briefing-ai-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(168,85,247,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.briefing-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--purple-glow);
+  background: rgba(168,85,247,0.1);
+  border: 1px solid rgba(168,85,247,0.2);
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.briefing-ai-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.briefing-ai-insight {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(168,85,247,0.1);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: flex;
+  gap: 6px;
+}
+
+.briefing-ai-insight::before {
+  content: '💡';
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+/* light mode overrides */
+[data-theme="light"] .heatmap-cell .cell-date { color: rgba(31,31,61,0.5); }
+[data-theme="light"] .heatmap-cell.level-1 .cell-date { color: rgba(31,31,61,0.7); }
+[data-theme="light"] .heatmap-cell.level-2 .cell-date { color: rgba(31,31,61,0.8); }
+[data-theme="light"] .heatmap-cell.level-3 .cell-date { color: rgba(255,255,255,0.9); }
+[data-theme="light"] .heatmap-cell.level-4 .cell-date { color: #fff; }
+[data-theme="light"] .heatmap-cell.level-5 .cell-date { color: #fff; }
+[data-theme="light"] .heatmap-cell.today { box-shadow: 0 0 0 2px var(--purple-glow); }
+[data-theme="light"] .day-briefing-overlay { background: rgba(220,215,240,0.55); }
+[data-theme="light"] .briefing-ai-card {
+  background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(234,88,12,0.05));
+  border-color: rgba(124,58,237,0.15);
+}
+
+/* ============ L3 - The Bridge ============ */
+.page-l3 {
+  background: var(--page-bg);
+  padding-top: calc(var(--safe-top) + 16px);
+  transition: background 0.3s ease;
+}
+
+.l3-header {
+  padding: 0 24px 20px;
+}
+
+.l3-header h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.l3-header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.metaphor-card {
+  margin: 0 16px 16px;
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.metaphor-card .quote-icon {
+  font-size: 32px;
+  opacity: 0.5;
+  margin-bottom: 12px;
+}
+
+.metaphor-card .metaphor-text {
+  font-size: 18px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.metaphor-card .metaphor-context {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.temperature-card {
+  margin: 0 16px 16px;
+  padding: 24px;
+  background: var(--temp-card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.temperature-card h4 {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.temp-emotion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.temp-emoji {
+  font-size: 36px;
+}
+
+.temp-desc {
+  flex: 1;
+}
+
+.temp-desc h5 {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.temp-desc p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--share-btn-bg);
+  border: 1px solid var(--share-btn-border);
+  border-radius: 12px;
+  color: var(--purple-glow);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 16px;
+}
+
+.share-btn:active {
+  background: rgba(168, 85, 247, 0.3);
+  transform: scale(0.97);
+}
+
+/* Temperature card title row with inline share icon */
+.temp-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.temp-card-title-row h4 {
+  font-size: 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.temp-share-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--share-btn-bg);
+  border: 1px solid var(--share-btn-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: var(--purple-glow);
+}
+
+.temp-share-icon-btn:active {
+  background: rgba(168, 85, 247, 0.3);
+  transform: scale(0.9);
+}
+
+.temp-share-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: var(--purple-glow);
+}
+
+/* Metaphor cards side-by-side row */
+.metaphor-row {
+  display: flex;
+  gap: 10px;
+  margin: 0 16px 16px;
+}
+
+.metaphor-row .metaphor-card {
+  flex: 1;
+  margin: 0;
+  padding: 16px;
+  min-width: 0;
+}
+
+.metaphor-row .metaphor-card .metaphor-text {
+  font-size: 14px;
+}
+
+.metaphor-row .metaphor-card .quote-icon {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* Anonymous Community Section */
+.community-section {
+  margin: 8px 16px 16px;
+}
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+
+.community-header h4 {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.community-header h4::before {
+  content: '💬';
+}
+
+.community-post-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--purple-glow), var(--purple-light));
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.community-post-btn:active {
+  transform: scale(0.95);
+  opacity: 0.9;
+}
+
+.community-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+}
+
+.community-feed::-webkit-scrollbar {
+  width: 2px;
+}
+
+.community-feed::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 2px;
+}
+
+.anon-post {
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.anon-post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.anon-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--anon-avatar-bg);
+  border: 1px solid var(--anon-avatar-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.anon-avatar svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--purple-glow);
+}
+
+.anon-meta {
+  flex: 1;
+}
+
+.anon-meta .anon-name {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.anon-meta .anon-time {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.anon-post-body {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.anon-post-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.empathy-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: var(--empathy-bg);
+  border: 1px solid var(--empathy-border);
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.empathy-btn:active,
+.empathy-btn.liked {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.3);
+  color: var(--orange-warm);
+}
+
+.empathy-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* Compose Overlay */
+.compose-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  animation: fadeIn 0.3s ease;
+  transition: background 0.3s ease;
+}
+
+.compose-overlay.active {
+  display: flex;
+}
+
+.compose-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--card-border);
+  transition: border-color 0.3s ease;
+}
+
+.compose-header h3 {
+  font-size: 18px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.compose-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--close-btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.compose-close svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--text-secondary);
+}
+
+.compose-body {
+  flex: 1;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.compose-body textarea {
+  flex: 1;
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 15px;
+  color: var(--text-primary);
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  line-height: 1.6;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.compose-body textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.compose-body textarea:focus {
+  border-color: var(--purple-glow);
+}
+
+.compose-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.compose-hint::before {
+  content: '🔒';
+}
+
+.compose-submit-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.compose-submit-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ============ L4 - AI Doctor Panel ============ */
+
+/* AI Panel Tabs */
+.ai-panel-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--card-border);
+  background: var(--overlay-bg);
+  transition: background 0.3s ease, border-color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.ai-tab {
+  flex: 1;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.ai-tab.active {
+  color: var(--purple-glow);
+}
+
+.ai-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: var(--purple-glow);
+  border-radius: 2px 2px 0 0;
+}
+
+.ai-tab-pane {
+  display: none;
+  flex: 1;
+  overflow: hidden;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ai-tab-pane.active {
+  display: flex;
+}
+
+/* Chat UI */
+.ai-chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.ai-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+  width: 2px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 2px;
+}
+
+/* Message row */
+.chat-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: msgAppear 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes msgAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-msg-row.user-row {
+  flex-direction: row-reverse;
+}
+
+/* AI avatar in chat */
+.chat-ai-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.35);
+}
+
+.chat-ai-avatar svg {
+  width: 16px;
+  height: 16px;
+  fill: white;
+}
+
+/* Bubble */
+.chat-bubble {
+  max-width: 75%;
+  padding: 11px 14px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.chat-bubble.ai-bubble-msg {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  border-bottom-left-radius: 5px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.chat-bubble.user-bubble-msg {
+  background: var(--purple-glow);
+  color: white;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.35);
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  animation: msgAppear 0.25s ease both;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 5px;
+  padding: 12px 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  border-bottom-left-radius: 5px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+/* Chat Input Area */
+.ai-chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--overlay-bg);
+  flex-shrink: 0;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ai-chat-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: inherit;
+  resize: none;
+  line-height: 1.4;
+  max-height: 80px;
+  overflow-y: auto;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.ai-chat-input::placeholder {
+  color: var(--text-muted);
+}
+
+.ai-chat-input:focus {
+  border-color: var(--purple-glow);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.15);
+}
+
+.ai-chat-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.4);
+}
+
+.ai-chat-send-btn:active {
+  transform: scale(0.88);
+  opacity: 0.85;
+}
+
+.ai-chat-send-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: white;
+  transform: translateX(1px);
+}
+
+.ai-panel {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  padding: var(--safe-top) 0 var(--safe-bottom);
+  animation: slideUp 0.3s ease;
+  transition: background 0.3s ease;
+}
+
+.ai-panel.active {
+  display: flex;
+}
+
+/* light-mode overrides for chat */
+[data-theme="light"] .chat-bubble.ai-bubble-msg {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+[data-theme="light"] .chat-bubble.user-bubble-msg {
+  background: var(--purple-glow);
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ai-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--card-border);
+  transition: border-color 0.3s ease;
+}
+
+.ai-panel-header h3 {
+  font-size: 18px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ai-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.ai-section {
+  margin-bottom: 24px;
+}
+
+.ai-section h4 {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ai-brief-card {
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.ai-brief-card h5 {
+  font-size: 15px;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.ai-brief-card p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.emergency-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border-radius: 16px;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.emergency-btn:active {
+  transform: scale(0.97);
+}
+
+.emergency-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: white;
+}
+
+.emergency-btn-small {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.emergency-btn-small:active {
+  transform: scale(0.92);
+}
+
+/* ============ L5 - Hardware Lab ============ */
+.page-l5 {
+  background: var(--page-bg);
+  padding-top: calc(var(--safe-top) + 16px);
+  transition: background 0.3s ease;
+}
+
+.l5-header {
+  padding: 0 24px 20px;
+}
+
+.l5-header h2 {
+  font-size: 24px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.l5-header p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.ring-visual {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.ring-3d {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid transparent;
+  background: linear-gradient(var(--ring-inner-bg), var(--ring-inner-bg)) padding-box,
+              linear-gradient(135deg, var(--purple-glow), var(--orange-warm)) border-box;
+  position: relative;
+  animation: ringFloat 3s ease-in-out infinite;
+}
+
+@keyframes ringFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.ring-3d::after {
+  content: '💍';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.hw-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+}
+
+.hw-stat-card {
+  padding: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.hw-stat-card .stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.hw-stat-card .stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.hw-stat-card .stat-unit {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.hw-stat-card .stat-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--toggle-track);
+  margin-top: 10px;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.hw-stat-card .stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--purple-glow), var(--orange-warm));
+  transition: width 1s ease;
+}
+
+.chip-activity {
+  margin: 0 16px 16px;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.chip-activity h4 {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.activity-meter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.activity-bar-bg {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--toggle-track);
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.activity-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  width: 67%;
+  transition: width 1s ease;
+}
+
+.activity-percent {
+  font-size: 16px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.calibration-status {
+  margin: 0 16px 16px;
+  padding: 16px 20px;
+  background: var(--cal-status-bg);
+  border: 1px solid var(--cal-status-border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.calibration-status .cal-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cal-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.calibration-status .cal-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: #22c55e;
+}
+
+.calibration-status .cal-text h5 {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.calibration-status .cal-text p {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Personal Info Card in Settings (kept for reuse in edit page) */
+.pi-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pi-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.pi-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.pi-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.pi-value.highlight {
+  color: var(--purple-glow);
+}
+
+.pi-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.pi-tag-chip {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--text-secondary);
+  font-weight: 500;
+  transition: background 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+
+.pi-tag-chip.pathology {
+  background: rgba(168, 85, 247, 0.12);
+  border-color: rgba(168, 85, 247, 0.3);
+  color: var(--purple-glow);
+}
+
+.pi-tag-chip.selected {
+  background: var(--purple-glow);
+  border-color: var(--purple-glow);
+  color: #fff;
+}
+
+[data-theme="light"] .pi-tag-chip.pathology {
+  background: rgba(124, 58, 237, 0.08);
+  border-color: rgba(124, 58, 237, 0.22);
+  color: var(--purple-glow);
+}
+
+.pi-divider {
+  height: 1px;
+  background: var(--separator);
+  margin: 8px 0 10px;
+  transition: background 0.3s ease;
+}
+
+/* ============ Settings Panel — Personal Center Layout ============ */
+
+/* Profile top section */
+.settings-profile-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 28px;
+}
+
+.settings-big-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-light), var(--orange-coral));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.35);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.settings-big-avatar svg {
+  width: 44px;
+  height: 44px;
+  fill: rgba(255,255,255,0.9);
+}
+
+.settings-profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.settings-edit-info-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--purple-glow);
+  cursor: pointer;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.settings-edit-info-btn:active {
+  background: rgba(168, 85, 247, 0.22);
+  transform: scale(0.95);
+}
+
+[data-theme="light"] .settings-edit-info-btn {
+  background: rgba(124, 58, 237, 0.07);
+  border-color: rgba(124, 58, 237, 0.18);
+}
+
+/* Menu group cards */
+.settings-menu-group {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.settings-menu-row {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 52px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  position: relative;
+}
+
+.settings-menu-row:active {
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.settings-menu-row + .settings-menu-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 52px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+}
+
+.settings-menu-row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--item-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.settings-menu-row-label {
+  flex: 1;
+  font-size: 15px;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.settings-menu-row-right {
+  font-size: 18px;
+  color: var(--text-muted);
+  line-height: 1;
+  margin-left: 8px;
+}
+
+/* Emergency expand section (inline) */
+.settings-emergency-content {
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--separator);
+  background: var(--card-bg);
+  transition: background 0.3s ease;
+}
+
+.settings-emergency-content.open {
+  display: flex;
+}
+
+.settings-emergency-inner {
+  padding: 14px 16px;
+}
+
+.settings-emergency-inner .settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--separator);
+  transition: border-color 0.3s ease;
+}
+
+.settings-emergency-inner .settings-item:last-child {
+  border-bottom: none;
+  padding-bottom: 4px;
+}
+
+.settings-emergency-inner .item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.settings-emergency-inner .item-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--item-icon-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.settings-emergency-inner .item-label {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.settings-emergency-inner .item-arrow {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Toggle switch */
+.toggle-switch {
+  width: 44px;
+  height: 26px;
+  background: var(--toggle-track);
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.toggle-switch.on {
+  background: var(--purple-glow);
+}
+
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.toggle-switch.on::after {
+  transform: translateX(18px);
+}
+
+/* ============ Personal Info Edit Page ============ */
+.personal-info-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--settings-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 310;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.personal-info-page.active {
+  transform: translateX(0);
+}
+
+.pi-page-header {
+  display: flex;
+  align-items: center;
+  padding: calc(var(--safe-top) + 10px) 20px 14px;
+  border-bottom: 1px solid var(--separator);
+  flex-shrink: 0;
+  transition: border-color 0.3s ease;
+  gap: 12px;
+}
+
+.pi-page-back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--close-btn-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.pi-page-back-btn:active {
+  background: rgba(168, 85, 247, 0.18);
+}
+
+.pi-page-back-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--text-primary);
+}
+
+.pi-page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.pi-page-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px calc(var(--safe-bottom) + 20px);
+  -webkit-overflow-scrolling: touch;
+}
+
+.pi-page-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Avatar row in edit page */
+.pi-avatar-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 24px;
+  border-bottom: 1px solid var(--separator);
+  margin-bottom: 20px;
+  transition: border-color 0.3s ease;
+}
+
+.pi-avatar-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-light), var(--orange-coral));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.3);
+}
+
+.pi-avatar-large svg {
+  width: 38px;
+  height: 38px;
+  fill: rgba(255,255,255,0.9);
+}
+
+.pi-avatar-change-btn {
+  font-size: 12px;
+  color: var(--purple-glow);
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pi-avatar-change-btn:active {
+  background: rgba(168, 85, 247, 0.2);
+  transform: scale(0.95);
+}
+
+/* Form rows in edit page */
+.pi-form-group {
+  margin-bottom: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.pi-form-row {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  min-height: 52px;
+  position: relative;
+}
+
+.pi-form-row + .pi-form-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+}
+
+.pi-form-row-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.pi-form-row-value {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+}
+
+.pi-form-section-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 20px 4px 8px;
+}
+
+/* Tag chips in edit page */
+.pi-form-tags-group {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 6px;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+}
+
+.pi-form-tags-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.pi-form-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pi-form-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.pi-form-tag.active {
+  background: var(--purple-glow);
+  border-color: var(--purple-glow);
+  color: #fff;
+}
+
+.pi-form-tag:active {
+  transform: scale(0.93);
+}
+
+/* Save button */
+.pi-save-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--purple-glow), var(--orange-warm));
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  transition: transform 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+}
+
+.pi-save-btn:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+/* ============ Settings Panel ============ */
+.settings-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82%;
+  height: 100%;
+  background: var(--settings-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 300;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+  padding: 0 20px calc(var(--safe-bottom) + 16px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.settings-panel::-webkit-scrollbar {
+  display: none;
+}
+
+.settings-panel.active {
+  transform: translateX(0);
+}
+
+.settings-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--settings-overlay-bg);
+  z-index: 299;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.settings-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-toggle:active {
+  transform: scale(0.9);
+}
+
+.theme-toggle .icon-sun,
+.theme-toggle .icon-moon {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle .icon-sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-toggle .icon-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .theme-toggle .icon-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+[data-theme="light"] .theme-toggle .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}
+
+/* Light mode specific overrides */
+/* light-mode particle overrides are co-located with the particle CSS above */
+
+[data-theme="light"] .nav-item.active {
+  background: rgba(124, 58, 237, 0.08);
+}
+
+[data-theme="light"] .community-post-btn {
+  background: linear-gradient(135deg, #7c3aed, #9b7bc4);
+}
+
+[data-theme="light"] .heatmap-cell.level-1 { background: rgba(124, 58, 237, 0.15); }
+[data-theme="light"] .heatmap-cell.level-2 { background: rgba(124, 58, 237, 0.3); }
+[data-theme="light"] .heatmap-cell.level-3 { background: rgba(234, 88, 12, 0.35); }
+[data-theme="light"] .heatmap-cell.level-4 { background: rgba(234, 88, 12, 0.58); }
+[data-theme="light"] .heatmap-cell.level-5 { background: rgba(220, 38, 38, 0.6); }
+
+[data-theme="light"] .hw-stat-card .stat-bar {
+  background: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .activity-bar-bg {
+  background: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .l1-avatar {
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.2);
+}
+
+[data-theme="light"] .empathy-btn:active,
+[data-theme="light"] .empathy-btn.liked {
+  background: rgba(234, 88, 12, 0.1);
+  border-color: rgba(234, 88, 12, 0.25);
+  color: var(--orange-warm);
+}
+
+[data-theme="light"] .discomfort-inline-btn:active {
+  background: rgba(234, 88, 12, 0.18);
+}
+
+[data-theme="light"] .body-zone:hover,
+[data-theme="light"] .body-zone.active {
+  background: rgba(124, 58, 237, 0.14);
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+}
+
+[data-theme="light"] .ai-bubble {
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="dynamic-island"></div>
+  
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="time">9:41</span>
+    <div class="icons">
+      <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Settings Overlay -->
+    <div class="settings-overlay" id="settingsOverlay"></div>
+    
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settingsPanel">
+
+      <!-- Profile Top Section -->
+      <div class="settings-profile-top" style="padding-top: calc(var(--safe-top) + 20px);">
+        <div class="settings-big-avatar">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="settings-profile-name">Cola</div>
+        <div class="settings-edit-info-btn" id="openPersonalInfoPage">点我修改个人信息 ✏️</div>
+      </div>
+
+      <!-- Group 1: 紧急求助 + 提醒设置 -->
+      <div class="settings-menu-group">
+        <div class="settings-menu-row" id="emergencyMenuRow">
+          <div class="settings-menu-row-icon">🚨</div>
+          <span class="settings-menu-row-label">紧急求助</span>
+          <span class="settings-menu-row-right" id="emergencyArrow">›</span>
+        </div>
+        <!-- Inline emergency expand -->
+        <div class="settings-emergency-content" id="emergencyContent">
+          <div class="settings-emergency-inner">
+            <div class="settings-item">
+              <div class="item-left">
+                <div class="item-icon">🆘</div>
+                <div>
+                  <div class="item-label">一键求助</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:1px;">发送定位+实时生理警报</div>
+                </div>
+              </div>
+              <div class="emergency-btn-small" id="emergencyBtnSettings">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+              </div>
+            </div>
+            <div class="settings-item">
+              <div class="item-left">
+                <div class="item-icon">👤</div>
+                <span class="item-label">张医生（主治）</span>
+              </div>
+              <span class="item-arrow">›</span>
+            </div>
+            <div class="settings-item">
+              <div class="item-left">
+                <div class="item-icon">💕</div>
+                <span class="item-label">家属：妈妈</span>
+              </div>
+              <span class="item-arrow">›</span>
+            </div>
+            <div class="settings-item">
+              <div class="item-left">
+                <div style="display:flex;flex-direction:column;gap:2px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="item-icon">🔑</div>
+                    <span class="item-label">硬件键触发</span>
+                  </div>
+                  <span style="font-size:10px;color:var(--text-muted);padding-left:38px;">关联电源键/音量键触发</span>
+                </div>
+              </div>
+              <div class="toggle-switch" id="hwTriggerToggle"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-menu-row">
+          <div class="settings-menu-row-icon">🔔</div>
+          <span class="settings-menu-row-label">提醒设置</span>
+          <span class="settings-menu-row-right">›</span>
+        </div>
+      </div>
+
+      <!-- Group 2: 隐私 + 通用 -->
+      <div class="settings-menu-group">
+        <div class="settings-menu-row">
+          <div class="settings-menu-row-icon">🔒</div>
+          <span class="settings-menu-row-label">隐私与安全</span>
+          <span class="settings-menu-row-right">›</span>
+        </div>
+        <div class="settings-menu-row" id="themeSettingsRow">
+          <div class="settings-menu-row-icon">⚙️</div>
+          <span class="settings-menu-row-label">通用设置</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="theme-toggle" id="themeToggle" title="切换白天/夜晚模式">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="var(--text-secondary)"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="var(--text-secondary)"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.42 0-.39.39-.39 1.03 0 1.42l1.06 1.06c.39.39 1.03.39 1.42 0s.39-1.03 0-1.42L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.42 0-.39.39-.39 1.03 0 1.42l1.06 1.06c.39.39 1.03.39 1.42 0 .39-.39.39-1.03 0-1.42l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.42-.39-.39-1.03-.39-1.42 0l-1.06 1.06c-.39.39-.39 1.03 0 1.42s1.03.39 1.42 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.42-.39-.39-1.03-.39-1.42 0l-1.06 1.06c-.39.39-.39 1.03 0 1.42s1.03.39 1.42 0l1.06-1.06z"/></svg>
+            </div>
+            <span class="settings-menu-row-right">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3: 帮助 + 关于 -->
+      <div class="settings-menu-group">
+        <div class="settings-menu-row">
+          <div class="settings-menu-row-icon">❓</div>
+          <span class="settings-menu-row-label">帮助与反馈</span>
+          <span class="settings-menu-row-right">›</span>
+        </div>
+        <div class="settings-menu-row">
+          <div class="settings-menu-row-icon">📋</div>
+          <span class="settings-menu-row-label">关于 E-Ring</span>
+          <span class="settings-menu-row-right">›</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Personal Info Edit Page -->
+    <div class="personal-info-page" id="personalInfoPage">
+      <div class="pi-page-header">
+        <div class="pi-page-back-btn" id="piPageBackBtn">
+          <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        </div>
+        <span class="pi-page-title">个人信息</span>
+      </div>
+      <div class="pi-page-body">
+
+        <!-- Avatar -->
+        <div class="pi-avatar-row">
+          <div class="pi-avatar-large">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </div>
+          <div class="pi-avatar-change-btn">更换头像</div>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="pi-form-section-title">基本信息</div>
+        <div class="pi-form-group">
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">姓名</span>
+            <span class="pi-form-row-value">Cola</span>
+          </div>
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">年龄</span>
+            <span class="pi-form-row-value">28 岁</span>
+          </div>
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">身高</span>
+            <span class="pi-form-row-value">163 cm</span>
+          </div>
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">体重</span>
+            <span class="pi-form-row-value">54 kg</span>
+          </div>
+        </div>
+
+        <!-- Cycle Info -->
+        <div class="pi-form-section-title">周期信息</div>
+        <div class="pi-form-group">
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">月经周期</span>
+            <span class="pi-form-row-value" style="color:var(--purple-glow);">28 天</span>
+          </div>
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">末次月经</span>
+            <span class="pi-form-row-value">2026-04-27</span>
+          </div>
+        </div>
+
+        <!-- Pathology Tags -->
+        <div class="pi-form-section-title">病理标签</div>
+        <div class="pi-form-tags-group">
+          <div class="pi-form-tags-label">选择适用的标签（可多选）</div>
+          <div class="pi-form-tags-row">
+            <span class="pi-form-tag active" data-tag="腺肌症">腺肌症</span>
+            <span class="pi-form-tag active" data-tag="PCOS">PCOS</span>
+            <span class="pi-form-tag active" data-tag="子宫内膜异位">子宫内膜异位</span>
+            <span class="pi-form-tag" data-tag="多囊卵巢">多囊卵巢</span>
+            <span class="pi-form-tag" data-tag="痛经">痛经</span>
+            <span class="pi-form-tag" data-tag="子宫肌瘤">子宫肌瘤</span>
+            <span class="pi-form-tag" data-tag="卵巢囊肿">卵巢囊肿</span>
+          </div>
+        </div>
+
+        <!-- Medical -->
+        <div class="pi-form-section-title">健康档案</div>
+        <div class="pi-form-group">
+          <div class="pi-form-row">
+            <span class="pi-form-row-label">过敏史</span>
+            <span class="pi-form-row-value" style="font-size:13px;">青霉素、磺胺类</span>
+          </div>
+          <div class="pi-form-row" style="min-height:58px;align-items:flex-start;padding-top:14px;padding-bottom:14px;">
+            <span class="pi-form-row-label">用药记录</span>
+            <span class="pi-form-row-value" style="font-size:13px;line-height:1.5;">布洛芬 400mg<br>地屈孕酮<br>肌醇</span>
+          </div>
+        </div>
+
+        <button class="pi-save-btn" id="piSaveBtn">保存</button>
+
+      </div>
+    </div>
+
+    <!-- ======== L1 - The Rhythm ======== -->
+    <div class="page page-l1 active" id="page-l1">
+      <div class="l1-header">
+        <div class="l1-avatar" id="avatarBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        </div>
+        <div class="l1-greeting">
+          <h3>早安，Cola 🌙</h3>
+          <p>周期第 14 天 · 排卵期</p>
+        </div>
+      </div>
+      
+      <div class="hormone-halo-container">
+        <div class="hormone-halo">
+          <!-- Particle rings: 5 layers, 10+12+12+10+10 = 54 dots total -->
+          <div class="halo-particle-ring ring-1" aria-hidden="true">
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+          </div>
+          <div class="halo-particle-ring ring-2" aria-hidden="true">
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+          </div>
+          <div class="halo-particle-ring ring-3" aria-hidden="true">
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+          </div>
+          <div class="halo-particle-ring ring-4" aria-hidden="true">
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+          </div>
+          <div class="halo-particle-ring ring-5" aria-hidden="true">
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+            <div class="halo-dot"></div>
+          </div>
+          <!-- Hormone value (z-index keeps it above particles) -->
+          <div class="hormone-value">
+            <div class="number">145</div>
+            <div class="unit">pg/mL</div>
+            <div class="label">雌二醇 · 实时</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="body-weather-row">
+        <div class="body-weather">
+          <div class="body-weather-header">
+            <span class="body-weather-title">身体天气</span>
+            <div class="discomfort-inline-btn" id="discomfortEntryBtn">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-6h2v2h-2v-2zm0-8h2v6h-2V6z"/></svg>
+              <span>记录不适</span>
+            </div>
+          </div>
+          <div class="weather-tips">
+            <div class="weather-tip">
+              <span class="icon">🌡️</span>
+              <span class="text">腺肌症提醒：当前激素峰值期，注意下腹保暖，避免剧烈运动</span>
+            </div>
+            <div class="weather-tip">
+              <span class="icon">💊</span>
+              <span class="text">PCOS 提示：胰岛素抵抗敏感期，建议低GI饮食</span>
+            </div>
+            <div class="weather-tip">
+              <span class="icon">😴</span>
+              <span class="text">睡眠建议：今晚 22:30 前入睡，利于黄体酮分泌</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== L2 - 图谱 ======== -->
+    <div class="page page-l2" id="page-l2">
+      <div class="l2-header">
+        <h2>因果图谱</h2>
+        <p>激素浓度与不适感的关联分析</p>
+      </div>
+      
+      <div class="chart-card">
+        <h4>7日趋势 · 双轴对照</h4>
+        <div class="chart-container">
+          <canvas id="dualChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #a855f7;"></span>
+            雌二醇 (pg/mL)
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #f97316;"></span>
+            不适感 (1-10)
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #22c55e;"></span>
+            用药时间
+          </div>
+        </div>
+      </div>
+      
+      <div class="heatmap-card" id="heatmapCard">
+        <div class="heatmap-card-header">
+          <div class="heatmap-card-title">身体反应记录</div>
+          <div class="heatmap-legend">
+            <span>轻</span>
+            <div class="heatmap-legend-dots">
+              <div class="heatmap-legend-dot" style="background:var(--heatmap-base)"></div>
+              <div class="heatmap-legend-dot heatmap-cell level-1" style="width:10px;height:10px;aspect-ratio:auto;"></div>
+              <div class="heatmap-legend-dot heatmap-cell level-3" style="width:10px;height:10px;aspect-ratio:auto;"></div>
+              <div class="heatmap-legend-dot heatmap-cell level-5" style="width:10px;height:10px;aspect-ratio:auto;"></div>
+            </div>
+            <span>重</span>
+          </div>
+        </div>
+        <div class="heatmap-day-labels">
+          <div class="heatmap-day-label">一</div>
+          <div class="heatmap-day-label">二</div>
+          <div class="heatmap-day-label">三</div>
+          <div class="heatmap-day-label">四</div>
+          <div class="heatmap-day-label">五</div>
+          <div class="heatmap-day-label">六</div>
+          <div class="heatmap-day-label">日</div>
+        </div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+      </div>
+
+      <!-- Day Briefing Modal -->
+      <div class="day-briefing-overlay" id="dayBriefingOverlay">
+        <div class="day-briefing-modal">
+          <div class="day-briefing-handle"></div>
+          <div class="day-briefing-header">
+            <h3 id="briefingTitle">日简报</h3>
+            <span class="day-briefing-date-badge" id="briefingDateBadge"></span>
+            <div class="day-briefing-close" id="briefingClose">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </div>
+          </div>
+          <div class="day-briefing-body" id="briefingBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== L3 - The Bridge ======== -->
+    <div class="page page-l3" id="page-l3">
+      <div class="l3-header">
+        <h2>共情桥梁</h2>
+        <p>用 TA 能理解的方式，描述你的感受</p>
+      </div>
+
+      <div class="temperature-card">
+        <div class="temp-card-title-row">
+          <h4>🌡️ 身体温度卡</h4>
+          <div class="temp-share-icon-btn" title="分享给家人" onclick="alert('已分享给家人 💜')"><!-- share/send icon -->
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+          </div>
+        </div>
+        <div class="temp-emotion">
+          <span class="temp-emoji">🌧️</span>
+          <div class="temp-desc">
+            <h5>今日：阴雨转多云</h5>
+            <p>身体正在经历一场小雨，但云层已经在散开</p>
+          </div>
+        </div>
+        <div class="temp-emotion">
+          <span class="temp-emoji">💪</span>
+          <div class="temp-desc">
+            <h5>能量水平：60%</h5>
+            <p>适合轻度活动，避免高强度运动</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="metaphor-row">
+        <div class="metaphor-card">
+          <div class="quote-icon">❝</div>
+          <div class="metaphor-text">相当于负重5公斤徒步行走5公里后的疲惫感</div>
+          <div class="metaphor-context">基于当前激素水平 145 pg/mL + 不适度 6/10 生成</div>
+        </div>
+        <div class="metaphor-card">
+          <div class="quote-icon">❝</div>
+          <div class="metaphor-text">类似于二度烫伤般的持续灼热感，集中在下腹区域</div>
+          <div class="metaphor-context">针对腺肌症痛经 · 子宫区域不适度 8/10</div>
+        </div>
+      </div>
+
+      <!-- Anonymous Community Section -->
+      <div class="community-section">
+        <div class="community-header">
+          <h4>匿名社区</h4>
+          <button class="community-post-btn" id="composeBtn">+ 发布</button>
+        </div>
+        <div class="community-feed" id="communityFeed">
+          <div class="anon-post">
+            <div class="anon-post-header">
+              <div class="anon-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              </div>
+              <div class="anon-meta">
+                <span class="anon-name">匿名姐妹 · 腺肌症</span>
+                <span class="anon-time">2小时前</span>
+              </div>
+            </div>
+            <div class="anon-post-body">今天痛经特别厉害，试了热敷+布洛芬组合，大概1小时后终于缓解了。姐妹们可以试试，热敷一定要在吃药前开始！</div>
+            <div class="anon-post-footer">
+              <div class="empathy-btn" data-count="23">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>23</span>
+              </div>
+              <div class="empathy-btn" data-count="8">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                <span>8</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anon-post">
+            <div class="anon-post-header">
+              <div class="anon-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              </div>
+              <div class="anon-meta">
+                <span class="anon-name">匿名姐妹 · PCOS</span>
+                <span class="anon-time">5小时前</span>
+              </div>
+            </div>
+            <div class="anon-post-body">确诊三年了，终于找到适合自己的生活节奏。运动真的有用，但不是剧烈运动，每天散步30分钟比什么都强。</div>
+            <div class="anon-post-footer">
+              <div class="empathy-btn" data-count="45">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>45</span>
+              </div>
+              <div class="empathy-btn" data-count="12">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                <span>12</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="anon-post">
+            <div class="anon-post-header">
+              <div class="anon-avatar">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+              </div>
+              <div class="anon-meta">
+                <span class="anon-name">匿名姐妹 · 子宫内膜异位</span>
+                <span class="anon-time">昨天</span>
+              </div>
+            </div>
+            <div class="anon-post-body">有没有姐妹也是排卵期痛的？感觉不只是经期，排卵那几天也会隐隐作痛，医生说是正常的但真的好难受。</div>
+            <div class="anon-post-footer">
+              <div class="empathy-btn" data-count="67">
+                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <span>67</span>
+              </div>
+              <div class="empathy-btn" data-count="31">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+                <span>31</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== L5 - Hardware Lab ======== -->
+    <div class="page page-l5" id="page-l5">
+      <div class="l5-header">
+        <h2>硬件实验室</h2>
+        <p>Luna 智能戒指状态</p>
+      </div>
+      
+      <div class="ring-visual">
+        <div class="ring-3d"></div>
+      </div>
+      
+      <div class="hw-stats">
+        <div class="hw-stat-card">
+          <div class="stat-label">电池电量</div>
+          <div class="stat-value">78<span class="stat-unit">%</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width: 78%;"></div></div>
+        </div>
+        <div class="hw-stat-card">
+          <div class="stat-label">信号强度</div>
+          <div class="stat-value">-42<span class="stat-unit">dBm</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="hw-stat-card">
+          <div class="stat-label">采样频率</div>
+          <div class="stat-value">120<span class="stat-unit">Hz</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width: 60%;"></div></div>
+        </div>
+        <div class="hw-stat-card">
+          <div class="stat-label">数据同步</div>
+          <div class="stat-value">实时</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+        </div>
+      </div>
+      
+      <div class="chip-activity">
+        <h4>芯片活跃度</h4>
+        <div class="activity-meter">
+          <div class="activity-bar-bg">
+            <div class="activity-bar-fill"></div>
+          </div>
+          <span class="activity-percent">67%</span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">正常范围 · 无需干预</p>
+      </div>
+      
+      <div class="calibration-status">
+        <div class="cal-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="cal-text">
+          <h5>自动校准完成</h5>
+          <p>今日环境补偿已应用 · 温度偏移 +0.3°C</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Doctor Panel -->
+    <div class="ai-panel" id="aiPanel">
+      <div class="ai-panel-header">
+        <h3>🩺 AI 哨兵</h3>
+        <div class="body-model-close" id="aiPanelClose">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </div>
+      </div>
+      <!-- Tab Bar -->
+      <div class="ai-panel-tabs">
+        <div class="ai-tab active" data-tab="chat">💬 对话</div>
+        <div class="ai-tab" data-tab="brief">📋 简报</div>
+      </div>
+
+      <!-- Tab: Chat -->
+      <div class="ai-tab-pane active" id="ai-tab-chat">
+        <div class="ai-chat-container">
+          <div class="ai-chat-messages" id="aiChatMessages">
+            <!-- Pre-populated AI greeting -->
+            <div class="chat-msg-row ai-row">
+              <div class="chat-ai-avatar">
+                <svg viewBox="0 0 24 24"><path d="M19.5 3h-15C3.12 3 2 4.12 2 5.5v9C2 15.88 3.12 17 4.5 17H8l4 4 4-4h3.5c1.38 0 2.5-1.12 2.5-2.5v-9C22 4.12 20.88 3 19.5 3zm-7 9h-1V7h1v5zm0-6h-1V5h1v1z"/></svg>
+              </div>
+              <div class="chat-bubble ai-bubble-msg">你好，Cola 🌸 我是你的 AI 健康哨兵。根据今天的雌二醇数据（145 pg/mL），你正处于排卵期激素峰值阶段。有什么我可以帮你的吗？</div>
+            </div>
+            <div class="chat-msg-row ai-row">
+              <div class="chat-ai-avatar">
+                <svg viewBox="0 0 24 24"><path d="M19.5 3h-15C3.12 3 2 4.12 2 5.5v9C2 15.88 3.12 17 4.5 17H8l4 4 4-4h3.5c1.38 0 2.5-1.12 2.5-2.5v-9C22 4.12 20.88 3 19.5 3zm-7 9h-1V7h1v5zm0-6h-1V5h1v1z"/></svg>
+              </div>
+              <div class="chat-bubble ai-bubble-msg">根据你今天的激素数据，建议注意休息，避免剧烈运动。你今天感觉怎么样？</div>
+            </div>
+          </div>
+          <div class="ai-chat-input-area">
+            <textarea class="ai-chat-input" id="aiChatInput" placeholder="跟我说说你的感受…" rows="1"></textarea>
+            <button class="ai-chat-send-btn" id="aiChatSend">
+              <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Brief -->
+      <div class="ai-tab-pane" id="ai-tab-brief">
+        <div class="ai-panel-content">
+          <div class="ai-section">
+            <h4>就诊简报</h4>
+            <div class="ai-brief-card">
+              <h5>本周摘要</h5>
+              <p>雌二醇均值 138 pg/mL，较上周上升 12%。下腹不适出现 4 次，集中在晚间 20:00-23:00。用药后 2-4 小时内不适感显著下降。</p>
+            </div>
+            <div class="ai-brief-card">
+              <h5>建议向医生提及</h5>
+              <p>• 排卵期痛感较前增强（6→8）<br>• 布洛芬响应时间延长至 3.5 小时<br>• 夜间盗汗频次增加</p>
+            </div>
+          </div>
+          
+          <div class="ai-section">
+            <h4>历史趋势</h4>
+            <div class="ai-brief-card">
+              <h5>3个月回顾</h5>
+              <p>激素峰值逐周期上移 8%，痛经天数从 3 天增至 4.5 天。建议复查影像学指标。</p>
+            </div>
+          </div>
+          
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Body Model Overlay -->
+    <div class="body-model-overlay" id="bodyModelOverlay">
+      <div class="body-model-header">
+        <h3>快速记录不适</h3>
+        <div class="body-model-close" id="bodyModelClose">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </div>
+      </div>
+      <div class="body-model-content">
+        <!-- Image-based body model with transparent clickable zone overlays -->
+        <!-- Zone positions are % of container: top/left/width/height -->
+        <!-- Container: 200×380px, image is a front-facing feminine figure -->
+        <div class="body-image-container">
+          <img src="./body-model.png" alt="身体模型" class="body-figure" draggable="false">
+          <!-- Head: top of figure, ~y=2%–17%, x=30%–70% -->
+          <div class="body-zone" data-zone="head" data-tags="偏头痛,眩晕,脑雾"
+               style="top:2%;left:28%;width:44%;height:16%;border-radius:50%;"></div>
+          <!-- Neck/Shoulders: ~y=17%–25%, x=25%–75% -->
+          <div class="body-zone" data-zone="neck" data-tags="颈椎僵硬,淋巴肿大"
+               style="top:17%;left:30%;width:40%;height:8%;border-radius:8px;"></div>
+          <!-- Chest: ~y=24%–42%, x=18%–82% -->
+          <div class="body-zone" data-zone="chest" data-tags="乳房胀痛,胸闷,心悸"
+               style="top:24%;left:16%;width:68%;height:18%;border-radius:14px;"></div>
+          <!-- Upper abdomen: ~y=41%–53% -->
+          <div class="body-zone" data-zone="upper-abdomen" data-tags="胃胀,恶心,食欲变化"
+               style="top:41%;left:20%;width:60%;height:13%;border-radius:12px;"></div>
+          <!-- Lower abdomen: ~y=53%–66% -->
+          <div class="body-zone" data-zone="lower-abdomen" data-tags="痛经,坠胀感,绞痛"
+               style="top:53%;left:20%;width:60%;height:13%;border-radius:12px;"></div>
+          <!-- Left arm (screen-right of figure): ~y=24%–55%, x=0%–18% -->
+          <div class="body-zone" data-zone="left-arm" data-tags="关节酸痛,麻木"
+               style="top:24%;left:1%;width:16%;height:33%;border-radius:8px;"></div>
+          <!-- Right arm (screen-left of figure): ~y=24%–55%, x=82%–100% -->
+          <div class="body-zone" data-zone="right-arm" data-tags="关节酸痛,麻木"
+               style="top:24%;left:83%;width:16%;height:33%;border-radius:8px;"></div>
+          <!-- Left upper leg: ~y=66%–82%, x=20%–48% -->
+          <div class="body-zone" data-zone="left-leg" data-tags="腿部浮肿,抽筋,无力"
+               style="top:66%;left:20%;width:28%;height:17%;border-radius:10px;"></div>
+          <!-- Right upper leg: ~y=66%–82%, x=52%–80% -->
+          <div class="body-zone" data-zone="right-leg" data-tags="腿部浮肿,抽筋,无力"
+               style="top:66%;left:52%;width:28%;height:17%;border-radius:10px;"></div>
+          <!-- Left lower leg: ~y=82%–100%, x=20%–46% -->
+          <div class="body-zone" data-zone="left-lower-leg" data-tags="腿部浮肿,抽筋,无力"
+               style="top:82%;left:20%;width:26%;height:17%;border-radius:10px;"></div>
+          <!-- Right lower leg: ~y=82%–100%, x=54%–80% -->
+          <div class="body-zone" data-zone="right-lower-leg" data-tags="腿部浮肿,抽筋,无力"
+               style="top:82%;left:54%;width:26%;height:17%;border-radius:10px;"></div>
+        </div>
+        
+        <div class="tag-popup" id="tagPopup">
+          <h5 id="tagPopupTitle">选择症状</h5>
+          <div class="tag-options" id="tagOptions"></div>
+          <div class="severity-slider">
+            <label>不适程度</label>
+            <input type="range" min="1" max="10" value="5" id="severityRange">
+            <div class="severity-value" id="severityValue">5</div>
+          </div>
+          <button class="save-record-btn" id="saveRecordBtn">保存记录</button>
+        </div>
+      </div>
+      <p style="text-align: center; font-size: 12px; color: var(--text-muted); padding: 16px;">点击身体部位记录不适</p>
+    </div>
+
+    <!-- Compose Overlay -->
+    <div class="compose-overlay" id="composeOverlay">
+      <div class="compose-header">
+        <h3>匿名发布</h3>
+        <div class="compose-close" id="composeClose">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </div>
+      </div>
+      <div class="compose-body">
+        <textarea id="composeText" placeholder="分享你的经历、感受或小贴士...&#10;&#10;你的分享可能会帮助到其他姐妹 💜"></textarea>
+        <p class="compose-hint">你的身份完全匿名，其他用户无法看到任何个人信息</p>
+        <button class="compose-submit-btn" id="composeSubmitBtn">发布到社区</button>
+      </div>
+    </div>
+
+    <!-- Floating AI Bubble -->
+    <div class="ai-bubble" id="aiBubble">
+      <svg viewBox="0 0 24 24"><path d="M19.5 3h-15C3.12 3 2 4.12 2 5.5v9C2 15.88 3.12 17 4.5 17H8l4 4 4-4h3.5c1.38 0 2.5-1.12 2.5-2.5v-9C22 4.12 20.88 3 19.5 3zm-7 9h-1V7h1v5zm0-6h-1V5h1v1z"/></svg>
+    </div>
+
+    <!-- Quick Record button removed: entry point is now inline in the 身体天气 header -->
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+      <div class="nav-item active" data-page="l1">
+        <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+        <span>律动</span>
+      </div>
+      <div class="nav-item" data-page="l2">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        <span>图谱</span>
+      </div>
+      <div class="nav-item" data-page="l3">
+        <svg viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>
+        <span>共情</span>
+      </div>
+      <div class="nav-item" data-page="l5">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Luna</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Navigation
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+const aiBubble = document.getElementById('aiBubble');
+
+function switchPage(pageId) {
+  pages.forEach(p => p.classList.remove('active'));
+  navItems.forEach(n => n.classList.remove('active'));
+  
+  document.getElementById('page-' + pageId).classList.add('active');
+  document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+  
+  // Initialize chart when L2 is active
+  if (pageId === 'l2' && !window.chartInitialized) {
+    initChart();
+    window.chartInitialized = true;
+  }
+}
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => switchPage(item.dataset.page));
+});
+
+// AI Bubble
+aiBubble.addEventListener('click', () => {
+  document.getElementById('aiPanel').classList.add('active');
+});
+
+document.getElementById('aiPanelClose').addEventListener('click', () => {
+  document.getElementById('aiPanel').classList.remove('active');
+});
+
+// Discomfort Entry Button (inline in 身体天气 header)
+document.getElementById('discomfortEntryBtn').addEventListener('click', () => {
+  document.getElementById('bodyModelOverlay').classList.add('active');
+});
+
+document.getElementById('bodyModelClose').addEventListener('click', () => {
+  document.getElementById('bodyModelOverlay').classList.remove('active');
+  document.getElementById('tagPopup').classList.remove('active');
+});
+
+// Body Zones
+const bodyZones = document.querySelectorAll('.body-zone');
+const tagPopup = document.getElementById('tagPopup');
+const tagOptions = document.getElementById('tagOptions');
+const tagPopupTitle = document.getElementById('tagPopupTitle');
+const severityRange = document.getElementById('severityRange');
+const severityValue = document.getElementById('severityValue');
+
+const zoneNames = {
+  'head': '头部',
+  'face': '面部',
+  'neck': '颈肩部',
+  'chest': '胸部',
+  'upper-abdomen': '上腹部',
+  'lower-abdomen': '下腹部',
+  'left-arm': '左臂',
+  'right-arm': '右臂',
+  'left-leg': '左大腿',
+  'right-leg': '右大腿',
+  'left-lower-leg': '左小腿',
+  'right-lower-leg': '右小腿'
+};
+
+bodyZones.forEach(zone => {
+  zone.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const zoneName = zone.dataset.zone;
+    const tags = zone.dataset.tags.split(',');
+    
+    tagPopupTitle.textContent = zoneNames[zoneName] || zoneName;
+    tagOptions.innerHTML = '';
+    
+    tags.forEach(tag => {
+      const el = document.createElement('div');
+      el.className = 'tag-option';
+      el.textContent = tag;
+      el.addEventListener('click', () => el.classList.toggle('selected'));
+      tagOptions.appendChild(el);
+    });
+    
+    // Position popup relative to body-model-content
+    const rect = zone.getBoundingClientRect();
+    const container = document.querySelector('.body-model-content').getBoundingClientRect();
+    let topPos = rect.top - container.top + rect.height / 2;
+    // Keep popup visible — clamp so it doesn't overflow the overlay
+    const popupH = 220;
+    const containerH = container.height;
+    topPos = Math.min(topPos, containerH - popupH - 8);
+    topPos = Math.max(topPos, 8);
+    tagPopup.style.top = topPos + 'px';
+    tagPopup.style.left = '50%';
+    tagPopup.style.transform = 'translateX(-50%)';
+    tagPopup.classList.add('active');
+    
+    // Highlight zone
+    bodyZones.forEach(z => z.classList.remove('active'));
+    zone.classList.add('active');
+  });
+});
+
+severityRange.addEventListener('input', (e) => {
+  severityValue.textContent = e.target.value;
+});
+
+// Save Record Button
+document.getElementById('saveRecordBtn').addEventListener('click', () => {
+  const selectedTags = document.querySelectorAll('.tag-option.selected');
+  const severity = severityRange.value;
+  const zone = tagPopupTitle.textContent;
+  
+  if (selectedTags.length === 0) {
+    alert('请至少选择一个症状标签');
+    return;
+  }
+  
+  const tagNames = Array.from(selectedTags).map(t => t.textContent).join('、');
+  alert(`✅ 已记录\n\n部位：${zone}\n症状：${tagNames}\n程度：${severity}/10`);
+  
+  // Reset and close
+  tagPopup.classList.remove('active');
+  bodyZones.forEach(z => z.classList.remove('active'));
+  document.getElementById('bodyModelOverlay').classList.remove('active');
+});
+
+// Settings Panel
+const settingsPanel = document.getElementById('settingsPanel');
+const settingsOverlay = document.getElementById('settingsOverlay');
+const avatarBtn = document.getElementById('avatarBtn');
+
+function openSettings() {
+  settingsPanel.classList.add('active');
+  settingsOverlay.classList.add('active');
+}
+
+function closeSettings() {
+  settingsPanel.classList.remove('active');
+  settingsOverlay.classList.remove('active');
+}
+
+avatarBtn.addEventListener('click', openSettings);
+settingsOverlay.addEventListener('click', closeSettings);
+
+// Emergency section toggle
+const emergencyMenuRow = document.getElementById('emergencyMenuRow');
+const emergencyContent = document.getElementById('emergencyContent');
+const emergencyArrow = document.getElementById('emergencyArrow');
+emergencyMenuRow.addEventListener('click', () => {
+  const isOpen = emergencyContent.classList.toggle('open');
+  emergencyArrow.textContent = isOpen ? '⌄' : '›';
+});
+
+// Personal Info Page
+const personalInfoPage = document.getElementById('personalInfoPage');
+const openPersonalInfoBtn = document.getElementById('openPersonalInfoPage');
+const piPageBackBtn = document.getElementById('piPageBackBtn');
+const piSaveBtn = document.getElementById('piSaveBtn');
+
+openPersonalInfoBtn.addEventListener('click', () => {
+  personalInfoPage.classList.add('active');
+});
+
+piPageBackBtn.addEventListener('click', () => {
+  personalInfoPage.classList.remove('active');
+});
+
+piSaveBtn.addEventListener('click', () => {
+  const activeTags = Array.from(document.querySelectorAll('.pi-form-tag.active')).map(t => t.dataset.tag);
+  personalInfoPage.classList.remove('active');
+  // Brief confirmation
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:absolute;bottom:calc(90px + var(--safe-bottom));left:50%;transform:translateX(-50%);background:var(--purple-glow);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;font-weight:600;z-index:500;white-space:nowrap;box-shadow:0 4px 16px rgba(168,85,247,0.4);animation:fadeIn .25s ease;';
+  toast.textContent = '✅ 个人信息已保存';
+  document.querySelector('.app-container').appendChild(toast);
+  setTimeout(() => toast.remove(), 2000);
+});
+
+// Pathology tag toggles in personal info page
+document.querySelectorAll('.pi-form-tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    tag.classList.toggle('active');
+  });
+});
+
+// Hardware trigger toggle
+const hwTriggerToggle = document.getElementById('hwTriggerToggle');
+if (hwTriggerToggle) {
+  hwTriggerToggle.addEventListener('click', () => {
+    hwTriggerToggle.classList.toggle('on');
+  });
+}
+
+// Swipe gesture for settings
+let touchStartX = 0;
+let touchCurrentX = 0;
+let isSwiping = false;
+
+document.querySelector('.app-container').addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+  const phoneFrame = document.querySelector('.phone-frame').getBoundingClientRect();
+  if (touchStartX - phoneFrame.left < 40) {
+    isSwiping = true;
+  }
+}, { passive: true });
+
+document.querySelector('.app-container').addEventListener('touchmove', (e) => {
+  if (!isSwiping) return;
+  touchCurrentX = e.touches[0].clientX;
+  const diff = touchCurrentX - touchStartX;
+  if (diff > 60) {
+    openSettings();
+    isSwiping = false;
+  }
+}, { passive: true });
+
+document.querySelector('.app-container').addEventListener('touchend', () => {
+  isSwiping = false;
+});
+
+// ── Heatmap: interactive 28-day grid ──────────────────────────────────────────
+
+// Sample daily briefing data keyed by "YYYY-MM-DD"
+const DAILY_DATA = {
+  '2026-04-13': { level: 1, e2: 112, pain: 2, lh: 18, discomforts: [{label:'轻微腰酸', sev:'low'},{label:'情绪波动', sev:'low'}], note:'月经结束第2天，激素水平开始回升，整体状态尚可。', aiText:'雌二醇处于卵泡早期正常范围，LH低位稳定。轻微腰酸属于月经后遗效应，预计1-2天内自然缓解。', aiInsight:'建议今日适量补铁（菠菜、红肉），配合温和有氧促进激素恢复。' },
+  '2026-04-14': { level: 2, e2: 118, pain: 3, lh: 20, discomforts: [{label:'腰酸', sev:'low'},{label:'乏力', sev:'low'}], note:'卵泡期初期，雌二醇稳定上升，不适感集中在上午。', aiText:'E2较昨日上升5.4%，上升速率正常。乏力可能与睡眠质量相关，建议检视昨晚睡眠时长。', aiInsight:'今日适合轻度有氧运动（散步20-30分钟），避免空腹运动以防低血糖反应。' },
+  '2026-04-17': { level: 2, e2: 125, pain: 3, lh: 22, discomforts: [{label:'乳房胀感', sev:'low'},{label:'轻微头痛', sev:'low'}], note:'卵泡期中段，雌二醇持续爬升，乳腺敏感度升高。', aiText:'乳房胀感与E2升高直接相关，属于正常卵泡期反应。头痛频次较上周减少，整体趋势改善。', aiInsight:'建议减少咖啡因摄入以缓解乳腺敏感，穿着宽松内衣。' },
+  '2026-04-20': { level: 3, e2: 134, pain: 5, lh: 45, discomforts: [{label:'下腹坠胀', sev:'mid'},{label:'乳房胀痛', sev:'mid'},{label:'情绪焦虑', sev:'low'}], note:'LH开始快速上升，进入排卵前期，激素波动明显，不适感增加。', aiText:'LH峰值检测中，预测排卵窗口将在24-36小时内开启。E2接近峰值，此阶段下腹不适和情绪波动属于典型症状组合。', aiInsight:'热敷下腹可缓解坠胀感。情绪焦虑与激素峰值有关，预计排卵后2天内恢复。建议减少高压工作安排。' },
+  '2026-04-21': { level: 4, e2: 142, pain: 7, lh: 68, discomforts: [{label:'排卵痛', sev:'high'},{label:'下腹绞痛', sev:'high'},{label:'恶心', sev:'mid'},{label:'头晕', sev:'low'}], note:'LH峰值日，排卵痛较上周期明显加重，疼痛持续约4小时，布洛芬起效约3小时。', aiText:'⚠️ 本次排卵痛强度（7/10）高于上周期（5/10），疼痛持续时长延长。结合腺肌症病史，建议在下次就诊时向医生报告本次排卵痛加重情况。', aiInsight:'布洛芬响应时间延长至3小时，提示可考虑与医生讨论预防性用药时机。记录已纳入就诊简报。' },
+  '2026-04-22': { level: 3, e2: 138, pain: 5, lh: 32, discomforts: [{label:'下腹隐痛', sev:'mid'},{label:'疲惫', sev:'mid'}], note:'排卵后第1天，LH回落，雌二醇小幅下降，不适感持续但较昨日减轻。', aiText:'排卵完成，进入黄体期。E2从峰值下降属于正常模式。下腹隐痛为黄体形成过程中的正常反应，预计2-3天内消退。', aiInsight:'今日适合充分休息，补充蛋白质和维生素C以支持黄体功能。避免剧烈运动。' },
+  '2026-04-25': { level: 2, e2: 128, pain: 3, lh: 15, discomforts: [{label:'情绪低落', sev:'low'},{label:'轻微水肿', sev:'low'}], note:'黄体期进入，孕激素开始主导，情绪出现轻微波动。', aiText:'黄体期典型症状出现，情绪低落与孕激素上升相关。轻微水肿属于正常体液潴留反应。', aiInsight:'增加镁和B6摄入（坚果、香蕉）有助于缓解黄体期情绪症状。' },
+  '2026-04-28': { level: 2, e2: 122, pain: 4, lh: 14, discomforts: [{label:'背痛', sev:'low'},{label:'食欲增加', sev:'low'},{label:'轻微水肿', sev:'low'}], note:'黄体中期，孕激素维持高位，出现经典PMS前驱症状。', aiText:'当前处于黄体中期，E2和P4共同作用导致症状群出现。食欲增加是身体对能量需求增高的正常反应。', aiInsight:'注意避免高盐食物以减少水肿，规律作息有助于稳定情绪基线。' },
+  '2026-05-01': { level: 3, e2: 115, pain: 5, lh: 12, discomforts: [{label:'下腹痉挛', sev:'mid'},{label:'情绪敏感', sev:'mid'},{label:'乳房触痛', sev:'low'}], note:'接近经前期，激素快速下降，PMS症状加重，情绪敏感度明显升高。', aiText:'E2从128快速降至115，12天内降幅10%，是情绪波动加剧的主要原因。痉挛提示子宫开始收缩准备。', aiInsight:'这是痛经开始前72小时预警期。建议提前1天开始热敷并按医嘱考虑预防性用药。' },
+  '2026-05-03': { level: 4, e2: 108, pain: 7, lh: 10, discomforts: [{label:'剧烈痛经', sev:'high'},{label:'腰骶部酸痛', sev:'high'},{label:'恶心呕吐', sev:'mid'},{label:'头痛', sev:'mid'}], note:'月经第1天，痛经评分7/10，布洛芬400mg起效约2.5小时，与上月相比稍有改善。', aiText:'⚠️ 本周期痛经症状较基线有所变化：恶心呕吐症状新增，腰骶部疼痛范围扩大。建议将本次记录纳入下次就诊讨论。布洛芬起效时间2.5h，接近正常范围。', aiInsight:'连续两个周期出现排卵痛加重+痛经恶心，建议尽快与主治医生复诊确认腺肌症进展。已生成就诊简报。' },
+  '2026-05-04': { level: 3, e2: 105, pain: 6, lh: 9, discomforts: [{label:'持续痛经', sev:'mid'},{label:'腰痛', sev:'mid'},{label:'乏力', sev:'mid'}], note:'月经第2天，出血量较多，疼痛持续但较昨日略轻。布洛芬+热敷组合有效。', aiText:'月经第2天通常是出血量最大、疼痛最强的时段。E2维持低位属于正常。今日症状与昨日相比改善迹象明显。', aiInsight:'持续补充水分，卧床休息为主。避免咖啡因和生冷食物。热敷时长建议每次不超过20分钟。' },
+  '2026-05-06': { level: 2, e2: 109, pain: 3, lh: 11, discomforts: [{label:'轻微腰酸', sev:'low'},{label:'疲惫感', sev:'low'}], note:'月经第4天，出血减少，疼痛明显减轻，整体状态逐步恢复。', aiText:'E2开始从最低点缓慢回升，标志着新卵泡开始发育。疼痛减轻与出血减少、子宫收缩减弱相关。', aiInsight:'今日可以适当增加活动量，轻度散步有助于促进盆腔血液循环和激素恢复。' },
+  '2026-05-08': { level: 1, e2: 113, pain: 2, lh: 16, discomforts: [{label:'轻微疲惫', sev:'low'}], note:'月经基本结束，进入新周期卵泡期，整体状态较好。', aiText:'新周期开始，E2从最低点上升3.7%，卵泡开始募集。仅存在轻微疲惫，整体恢复良好。', aiInsight:'新周期是调整生活习惯的最佳时机。建议制定本周期的运动和饮食计划。' },
+  '2026-05-10': { level: 1, e2: 145, pain: 2, lh: 24, discomforts: [{label:'轻度乳胀', sev:'low'}], note:'今日 · 周期第14天排卵期，雌二醇145 pg/mL，整体状态良好。', aiText:'今日E2=145 pg/mL，处于排卵期峰值区间，LH开始上升。根据近期数据趋势，排卵窗口预计在未来36-48小时内。', aiInsight:'根据上周期排卵痛记录（7/10），建议今晚备好布洛芬，并设置明日热敷提醒。' }
+};
+
+// Today = 2026-05-10 (prototype fixed date)
+const TODAY_STR = '2026-05-10';
+const HEATMAP_DAYS = 28;
+
+function dateToStr(d) {
+  return d.getFullYear() + '-'
+    + String(d.getMonth()+1).padStart(2,'0') + '-'
+    + String(d.getDate()).padStart(2,'0');
+}
+
+function buildHeatmap() {
+  const heatmapGrid = document.getElementById('heatmapGrid');
+  heatmapGrid.innerHTML = '';
+
+  // Compute start date: go back so today lands on row end
+  const todayDate = new Date(2026, 4, 10); // May 10 2026
+  // We want exactly 28 cells; find the Monday of the week 4 weeks ago
+  // Start = today - 27 days, then back-pad to Monday
+  const rawStart = new Date(todayDate);
+  rawStart.setDate(rawStart.getDate() - 27);
+  // Align to Monday (0=Sun,1=Mon...6=Sat)
+  const dow = rawStart.getDay(); // 0=Sun
+  const offsetToMon = (dow === 0) ? -6 : 1 - dow;
+  rawStart.setDate(rawStart.getDate() + offsetToMon);
+
+  // Build cells
+  const cur = new Date(rawStart);
+  // Total cells = enough rows to include today, multiple of 7
+  // Use 35 cells (5 rows × 7) so we have padding
+  const totalCells = 35;
+  for (let i = 0; i < totalCells; i++) {
+    const ds = dateToStr(cur);
+    const data = DAILY_DATA[ds];
+    const level = data ? data.level : 0;
+    const dayNum = cur.getDate();
+    const isToday = ds === TODAY_STR;
+    // Future cells (after today): greyed empty
+    const isFuture = cur > todayDate;
+
+    const cell = document.createElement('div');
+    cell.className = 'heatmap-cell' + (level > 0 && !isFuture ? ' level-' + level : '') + (isToday ? ' today' : '');
+
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'cell-date';
+    dateSpan.textContent = dayNum;
+    cell.appendChild(dateSpan);
+
+    if (isFuture) {
+      cell.style.opacity = '0.3';
+      cell.style.cursor = 'default';
+    } else {
+      cell.dataset.date = ds;
+      cell.addEventListener('click', () => openDayBriefing(ds));
+    }
+
+    heatmapGrid.appendChild(cell);
+    cur.setDate(cur.getDate() + 1);
+  }
+}
+
+buildHeatmap();
+
+// ── Day briefing modal ────────────────────────────────────────────────────────
+const dayBriefingOverlay = document.getElementById('dayBriefingOverlay');
+const briefingClose = document.getElementById('briefingClose');
+
+function formatDateLabel(ds) {
+  const months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  const days = ['日','一','二','三','四','五','六'];
+  const d = new Date(ds + 'T00:00:00');
+  return months[d.getMonth()] + d.getDate() + '日 周' + days[d.getDay()];
+}
+
+function openDayBriefing(ds) {
+  const data = DAILY_DATA[ds];
+  const label = formatDateLabel(ds);
+  document.getElementById('briefingTitle').textContent = ds === TODAY_STR ? '今日简报' : '日简报';
+  document.getElementById('briefingDateBadge').textContent = label;
+
+  const body = document.getElementById('briefingBody');
+
+  if (!data) {
+    body.innerHTML = `
+      <div class="briefing-section">
+        <div style="text-align:center;padding:40px 0;color:var(--text-muted);">
+          <div style="font-size:32px;margin-bottom:12px;">📭</div>
+          <div style="font-size:14px;">该日暂无记录</div>
+          <div style="font-size:12px;margin-top:6px;">点击「记录不适」可补录数据</div>
+        </div>
+      </div>`;
+  } else {
+    const sevClass = (sev) => sev === 'high' ? 'severity-high' : sev === 'mid' ? 'severity-mid' : '';
+    const tagsHtml = data.discomforts.map(d => `<span class="briefing-tag ${sevClass(d.sev)}">${d.label}</span>`).join('');
+    const painColor = data.pain >= 7 ? '#f87171' : data.pain >= 5 ? '#fb923c' : '#a78bfa';
+    const e2Color = '#a855f7';
+
+    body.innerHTML = `
+      <div class="briefing-section">
+        <div class="briefing-section-title">📊 数据分析</div>
+        <div class="briefing-metrics-row">
+          <div class="briefing-metric">
+            <div class="metric-value" style="color:${e2Color}">${data.e2}</div>
+            <div class="metric-unit">pg/mL</div>
+            <div class="metric-label">雌二醇</div>
+          </div>
+          <div class="briefing-metric">
+            <div class="metric-value" style="color:${painColor}">${data.pain}<span class="metric-unit">/10</span></div>
+            <div class="metric-label">不适感</div>
+          </div>
+          <div class="briefing-metric">
+            <div class="metric-value" style="color:#22c55e">${data.lh}</div>
+            <div class="metric-unit">mIU/mL</div>
+            <div class="metric-label">LH</div>
+          </div>
+        </div>
+        <div class="briefing-discomfort-row">${tagsHtml}</div>
+        <div class="briefing-note">${data.note}</div>
+      </div>
+      <div class="briefing-section">
+        <div class="briefing-section-title">🤖 AI 分析</div>
+        <div class="briefing-ai-card">
+          <div class="briefing-ai-badge">✦ AI 哨兵</div>
+          <div class="briefing-ai-text">${data.aiText}</div>
+          <div class="briefing-ai-insight">${data.aiInsight}</div>
+        </div>
+      </div>`;
+  }
+
+  dayBriefingOverlay.classList.add('active');
+}
+
+briefingClose.addEventListener('click', () => {
+  dayBriefingOverlay.classList.remove('active');
+});
+
+dayBriefingOverlay.addEventListener('click', (e) => {
+  if (e.target === dayBriefingOverlay) {
+    dayBriefingOverlay.classList.remove('active');
+  }
+});
+
+// Chart.js Dual Axis
+function initChart() {
+  const ctx = document.getElementById('dualChart').getContext('2d');
+  
+  const hormoneData = [120, 128, 135, 145, 142, 138, 130];
+  const painData = [3, 4, 5, 7, 6, 5, 4];
+  const labels = ['5/4', '5/5', '5/6', '5/7', '5/8', '5/9', '5/10'];
+  
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const gridColor = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
+  const tickColor = isLight ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.4)';
+  
+  window.dualChartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: '雌二醇',
+          data: hormoneData,
+          borderColor: '#a855f7',
+          backgroundColor: 'rgba(168, 85, 247, 0.1)',
+          fill: true,
+          tension: 0.4,
+          yAxisID: 'y',
+          pointRadius: 4,
+          pointBackgroundColor: '#a855f7',
+        },
+        {
+          label: '不适感',
+          data: painData,
+          borderColor: '#f97316',
+          backgroundColor: 'rgba(249, 115, 22, 0.1)',
+          fill: true,
+          tension: 0.4,
+          yAxisID: 'y1',
+          pointRadius: 4,
+          pointBackgroundColor: '#f97316',
+        },
+        {
+          label: '用药',
+          data: [null, null, null, 145, null, 138, null],
+          borderColor: 'transparent',
+          pointRadius: [0, 0, 0, 8, 0, 8, 0],
+          pointBackgroundColor: '#22c55e',
+          pointBorderColor: 'rgba(34, 197, 94, 0.3)',
+          pointBorderWidth: 3,
+          yAxisID: 'y',
+          showLine: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false,
+      },
+      plugins: {
+        legend: { display: false },
+      },
+      scales: {
+        x: {
+          grid: { color: gridColor },
+          ticks: { color: tickColor, font: { size: 10 } },
+        },
+        y: {
+          type: 'linear',
+          display: true,
+          position: 'left',
+          min: 100,
+          max: 160,
+          grid: { color: gridColor },
+          ticks: { color: '#a855f7', font: { size: 10 } },
+        },
+        y1: {
+          type: 'linear',
+          display: true,
+          position: 'right',
+          min: 0,
+          max: 10,
+          grid: { drawOnChartArea: false },
+          ticks: { color: '#f97316', font: { size: 10 } },
+        }
+      }
+    }
+  });
+}
+
+// AI Panel Tabs
+document.querySelectorAll('.ai-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.tab;
+    document.querySelectorAll('.ai-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.ai-tab-pane').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('ai-tab-' + target).classList.add('active');
+  });
+});
+
+// AI Chat
+const AI_RESPONSES = [
+  '我注意到你今天的雌二醇水平偏高，这可能会影响情绪波动。试试深呼吸放松一下 🌿',
+  '根据你最近一周的数据趋势，你的周期正在接近排卵期，这是正常的激素变化。',
+  '你上次记录的下腹不适已经持续了 3 天，建议关注一下，需要我帮你整理诊前简报吗？',
+  '今天的身体状态看起来不错！保持良好的作息对激素平衡很有帮助 💪',
+  '如果疼痛加剧，可以随时点击紧急联系按钮。我会帮你把最近的数据整理好发给你的医生。'
+];
+let aiResponseIndex = 0;
+
+const aiChatMessages = document.getElementById('aiChatMessages');
+const aiChatInput = document.getElementById('aiChatInput');
+const aiChatSend = document.getElementById('aiChatSend');
+
+const AI_AVATAR_SVG = `<svg viewBox="0 0 24 24"><path d="M19.5 3h-15C3.12 3 2 4.12 2 5.5v9C2 15.88 3.12 17 4.5 17H8l4 4 4-4h3.5c1.38 0 2.5-1.12 2.5-2.5v-9C22 4.12 20.88 3 19.5 3zm-7 9h-1V7h1v5zm0-6h-1V5h1v1z"/></svg>`;
+
+function appendMessage(text, isUser) {
+  const row = document.createElement('div');
+  row.className = 'chat-msg-row ' + (isUser ? 'user-row' : 'ai-row');
+
+  if (!isUser) {
+    const avatar = document.createElement('div');
+    avatar.className = 'chat-ai-avatar';
+    avatar.innerHTML = AI_AVATAR_SVG;
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble ' + (isUser ? 'user-bubble-msg' : 'ai-bubble-msg');
+  bubble.textContent = text;
+  row.appendChild(bubble);
+
+  aiChatMessages.appendChild(row);
+  aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+}
+
+function showTypingIndicator() {
+  const indicator = document.createElement('div');
+  indicator.className = 'chat-msg-row ai-row typing-indicator';
+  indicator.id = 'typingIndicator';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'chat-ai-avatar';
+  avatar.innerHTML = AI_AVATAR_SVG;
+  indicator.appendChild(avatar);
+
+  const dots = document.createElement('div');
+  dots.className = 'typing-dots';
+  dots.innerHTML = '<span></span><span></span><span></span>';
+  indicator.appendChild(dots);
+
+  aiChatMessages.appendChild(indicator);
+  aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function sendChatMessage() {
+  const text = aiChatInput.value.trim();
+  if (!text) return;
+
+  appendMessage(text, true);
+  aiChatInput.value = '';
+  aiChatInput.style.height = 'auto';
+
+  // Disable input while AI is responding
+  aiChatInput.disabled = true;
+  aiChatSend.disabled = true;
+
+  // Show typing indicator after 300ms
+  setTimeout(() => {
+    showTypingIndicator();
+  }, 300);
+
+  // Show AI response after 1.2–1.5s
+  const delay = 1200 + Math.random() * 300;
+  setTimeout(() => {
+    removeTypingIndicator();
+    const reply = AI_RESPONSES[aiResponseIndex % AI_RESPONSES.length];
+    aiResponseIndex++;
+    appendMessage(reply, false);
+    aiChatInput.disabled = false;
+    aiChatSend.disabled = false;
+    aiChatInput.focus();
+  }, delay);
+}
+
+aiChatSend.addEventListener('click', sendChatMessage);
+
+aiChatInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChatMessage();
+  }
+});
+
+// Auto-resize textarea
+aiChatInput.addEventListener('input', () => {
+  aiChatInput.style.height = 'auto';
+  aiChatInput.style.height = Math.min(aiChatInput.scrollHeight, 80) + 'px';
+});
+
+// Reset chat tab when panel is closed
+document.getElementById('aiPanelClose').addEventListener('click', () => {
+  // Switch back to chat tab on reopen
+  document.querySelectorAll('.ai-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ai-tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-tab="chat"]').classList.add('active');
+  document.getElementById('ai-tab-chat').classList.add('active');
+}, { capture: true });
+
+// Emergency button (settings panel)
+document.getElementById('emergencyBtnSettings').addEventListener('click', () => {
+  alert('🚨 紧急求助已发送\n\n已向紧急联系人发送：\n• 当前定位\n• 实时生理数据\n• 不适记录');
+});
+
+// Anonymous Community - Empathy Buttons
+document.querySelectorAll('.empathy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('liked');
+    const countEl = btn.querySelector('span');
+    let count = parseInt(btn.dataset.count);
+    if (btn.classList.contains('liked')) {
+      count++;
+    } else {
+      count--;
+    }
+    btn.dataset.count = count;
+    countEl.textContent = count;
+  });
+});
+
+// Compose Post
+const composeOverlay = document.getElementById('composeOverlay');
+const composeBtn = document.getElementById('composeBtn');
+const composeClose = document.getElementById('composeClose');
+const composeSubmitBtn = document.getElementById('composeSubmitBtn');
+const composeText = document.getElementById('composeText');
+
+composeBtn.addEventListener('click', () => {
+  composeOverlay.classList.add('active');
+});
+
+composeClose.addEventListener('click', () => {
+  composeOverlay.classList.remove('active');
+  composeText.value = '';
+});
+
+composeSubmitBtn.addEventListener('click', () => {
+  const text = composeText.value.trim();
+  if (!text) {
+    alert('请输入内容后再发布');
+    return;
+  }
+  
+  // Add new post to feed
+  const feed = document.getElementById('communityFeed');
+  const newPost = document.createElement('div');
+  newPost.className = 'anon-post';
+  newPost.innerHTML = `
+    <div class="anon-post-header">
+      <div class="anon-avatar">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+      </div>
+      <div class="anon-meta">
+        <span class="anon-name">我 · 匿名</span>
+        <span class="anon-time">刚刚</span>
+      </div>
+    </div>
+    <div class="anon-post-body">${text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>
+    <div class="anon-post-footer">
+      <div class="empathy-btn" data-count="0">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>0</span>
+      </div>
+      <div class="empathy-btn" data-count="0">
+        <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
+        <span>0</span>
+      </div>
+    </div>
+  `;
+  feed.insertBefore(newPost, feed.firstChild);
+  
+  // Add event listeners to new buttons
+  newPost.querySelectorAll('.empathy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('liked');
+      const countEl = btn.querySelector('span');
+      let count = parseInt(btn.dataset.count);
+      if (btn.classList.contains('liked')) {
+        count++;
+      } else {
+        count--;
+      }
+      btn.dataset.count = count;
+      countEl.textContent = count;
+    });
+  });
+  
+  // Close and reset
+  composeOverlay.classList.remove('active');
+  composeText.value = '';
+});
+
+// Theme Toggle (now lives inside settings panel)
+const themeToggle = document.getElementById('themeToggle');
+
+function setTheme(theme) {
+  if (theme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+  localStorage.setItem('ering-theme', theme);
+  
+  // Re-init chart with correct colors if on L2 page
+  if (window.chartInitialized) {
+    reinitChartColors();
+  }
+}
+
+function getPreferredTheme() {
+  const saved = localStorage.getItem('ering-theme');
+  if (saved) return saved;
+  // Check system preference
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    return 'light';
+  }
+  return 'dark';
+}
+
+function reinitChartColors() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  const gridColor = isLight ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.05)';
+  const tickColor = isLight ? 'rgba(0,0,0,0.45)' : 'rgba(255,255,255,0.4)';
+  
+  if (window.dualChartInstance) {
+    window.dualChartInstance.options.scales.x.grid.color = gridColor;
+    window.dualChartInstance.options.scales.x.ticks.color = tickColor;
+    window.dualChartInstance.options.scales.y.grid.color = gridColor;
+    window.dualChartInstance.update();
+  }
+}
+
+// Apply theme on load
+setTheme(getPreferredTheme());
+
+themeToggle.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  setTheme(current === 'light' ? 'dark' : 'light');
+});
+
+// Listen for system theme changes
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+  if (!localStorage.getItem('ering-theme')) {
+    setTheme(e.matches ? 'light' : 'dark');
+  }
+});
+</script>
+</body>
+</html>
